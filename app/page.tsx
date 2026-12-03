@@ -1,4 +1,4 @@
-import { RobotDashboard } from "@/src/features/robotex/RobotDashboard";
+import { ExajunDashboard } from "@/src/features/exajun/ExajunDashboard";
 export default function Home() {
-  return <RobotDashboard />;
+  return <ExajunDashboard />;
 }

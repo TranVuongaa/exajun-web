@@ -1,0 +1,19 @@
+{
+  "passed": [
+    "Initial page, Exajun branding, all 4 reference table rows",
+    "Search, no matches, clear filters",
+    "Fleet and status filtering",
+    "Chart data, labels and synchronized period controls",
+    "Clipboard copy and feedback",
+    "Switch, stepper bounds and date input",
+    "Confirmation, Escape dismissal and focus restoration",
+    "Robot detail dialog",
+    "Alert acknowledgement and synchronized notification count",
+    "Chip removal and restoration",
+    "Disclosure menu and help dialog",
+    "Keyboard search shortcut",
+    "No page overflow at 1536, 1440, 1024, 768, 390 and 320px; screenshots captured",
+    "No browser JavaScript errors"
+  ],
+  "errors": []
+}
