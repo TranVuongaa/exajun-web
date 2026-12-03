@@ -12,7 +12,7 @@ Next.js App Router in `src/app` handles the UI. The repository uses TypeScript i
 
 ## Authentication and data
 
-The browser signs in through Supabase Auth and calls NestJS directly in the same environment. Authenticated requests send the access token in the `Authorization` header as specified by OpenAPI. The backend owns business API endpoints and access control.
+The browser signs in through Clerk and calls NestJS directly in the same environment. Authenticated requests send the access token in the `Authorization` header as specified by OpenAPI. The backend owns business API endpoints and access control.
 
 ## Run locally
 
