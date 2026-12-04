@@ -659,7 +659,7 @@ export function Registry() {
                           {new Date(inventory.updatedAt!).toLocaleString()}
                         </p>
                       )}
-                      {inventory.loading ? (
+                      {inventory.loading || inventory.refreshing ? (
                         <Loading />
                       ) : rows.length ? (
                         <div

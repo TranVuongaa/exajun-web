@@ -104,7 +104,7 @@ export function RobotDetail({
         </Empty>
       </Panel>
     );
-  if (detail.loading)
+  if (detail.loading || detail.refreshing)
     return (
       <Panel title="Robot Identity">
         <Loading label="Loading robot identity…" />

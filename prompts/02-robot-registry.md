@@ -1,6 +1,6 @@
 # 02 · Robot Registry
 
-Status: approved
+Status: done
 
 **Request (translated):** 1. Install Swagger. 2. Prepare an implementation plan for every feature in 01-robot-registry.png.
 
@@ -97,13 +97,13 @@ Proposed backend roles are Viewer/Operator/Administrator; all business rules are
 
 ## Steps
 
-- [ ] 1. Confirm the API plan and auth/session dependency; export OpenAPI/types and local fixtures. Check: authenticated /me, 401/403, and correct organization access. AC-1, AC-8.
-- [ ] 2. Build the route/shell, additional tokens, primitives, and responsive layout. Check: navigation, keyboard use, and no overflow outside the table at 1440px/390px. AC-2.
-- [ ] 3. Integrate summary/search/filters/sort/pagination/selection and identity detail. Check: URL reload, empty/error/stale states, and no response races. AC-3, AC-4.
-- [ ] 4. Build register/edit/groups/request review and audit/history. Check: happy paths, duplicates, 409, permissions, and transaction errors. AC-5.
-- [ ] 5. Integrate certificates/onboarding/archive after a real CA protocol is available. Check: pending/failed/expired states and confirmed success. AC-6.
-- [ ] 6. Build CSV preview/commit/export and notifications/account menus. Check: invalid/empty files, filtered export, and sign out. AC-7, AC-8.
-- [ ] 7. Visually verify every control in the matrix at 1440px/390px, fix differences, test flows, and hand off. AC-1 through AC-8.
+- [x] 1. Confirm the API plan and auth/session dependency; export OpenAPI/types and local fixtures. Check: authenticated /me, 401/403, and correct organization access. AC-1, AC-8.
+- [x] 2. Build the route/shell, additional tokens, primitives, and responsive layout. Check: navigation, keyboard use, and no overflow outside the table at 1440px/390px. AC-2.
+- [x] 3. Integrate summary/search/filters/sort/pagination/selection and identity detail. Check: URL reload, empty/error/stale states, and no response races. AC-3, AC-4.
+- [x] 4. Build register/edit/groups/request review and audit/history. Check: happy paths, duplicates, 409, permissions, and transaction errors. AC-5.
+- [x] 5. Integrate certificates/onboarding/archive using the approved synthetic DEMO protocol (live CA remains out of scope). Check: pending/failed/expired states and confirmed success. AC-6.
+- [x] 6. Build CSV preview/commit/export and notifications/account menus. Check: invalid/empty files, filtered export, and sign out. AC-7, AC-8.
+- [x] 7. Visually verify every control in the matrix at 1440px/390px, fix differences, test flows, and hand off. AC-1 through AC-8.
 
 ## Files
 
@@ -134,4 +134,22 @@ Role/tenant/serial/lifecycle rules, CA/CSR provider, heartbeats, auth sessions, 
 
 ## Result
 
-Approved by the user on 2026-12-03. The plan covers the image's controls and supporting behavior for tabs/modals not shown open. Implementation preflight has started. No Registry application code or frontend dependencies have been added yet; the database client and sign-in method are awaiting clarification in the API plan.
+Completed 2026-12-04 for the approved Prisma Postgres, Clerk and synthetic DEMO scope. `/robots` is protected by Clerk and uses the real API through generated OpenAPI types. The existing `/` dashboard remains intact and its Robots link opens Registry. No frontend dependency was added.
+
+Implemented the sidebar/topbar, account and paginated notifications, global search, statistics, URL-backed inventory filters/sort/page/selection, identity/credentials/history, groups, registration requests, audit filters, all mutation dialogs, CSV preview/commit/export, and confirmed certificate operation polling. API errors remain visible; network failures retain explicitly stale data, permission failures clear private detail, and stale versions preserve form drafts. Polling waits for each request to finish, backs off on failures and stops at terminal operation states.
+
+Browser verification found and fixed an initial undefined-operation crash, full-width inherited button styles, recent history using the wrong page, asynchronous catalog defaults clearing edit selections, and immediate follow-up actions using stale robot versions. Forms retain model/owner/site while options load; the detail and inventory wait for mutation-triggered reloads before offering actions on the next version.
+
+Verified against a local production build and the real API with a real Clerk development account:
+
+- Registration, rejection, resubmission, approval, DEMO identity verification, certificate issuance, site activation, group assignment, rotation, archive and revocation.
+- Group create/edit/delete; filtered CSV export; invalid preview blocking commit; valid Unicode and quoted-comma import; notifications and sign out.
+- Search and URL reload; empty state; pagination; sort and selection; modal Escape and focus return; stale snapshots and network recovery.
+- Explicit 409 reload retains drafts. Viewer actions are hidden and denied detail clears its snapshot. These UI error/role cases use test-only browser response stubs; actual server permissions and tenant isolation are tested in the API suites.
+- `npm run check` and `npm run build` passed. The main browser run and the separate states run passed without browser errors.
+
+Reproduce using `scripts/verify-registry.mjs` and the README. Screenshots are at `.tmp/registry-proof/desktop.png` (1440px) and `mobile.png` (390px). The mobile document has no horizontal overflow; dense tables and tabs scroll within their own regions. Reduced motion is enabled during screenshot capture to avoid Chrome full-page stitching artifacts from smooth scrolling.
+
+Visual differences from the reference: the unavailable white-arm image is a labeled icon placeholder; the sidebar uses the existing brand styling and icon library; gradients, chamfers and spacing are estimated with project tokens. Live names, counts and timestamps replace the reference's fixed values. Additional registration status, timestamps and explicit DEMO explanations increase page height. Pagination uses previous/next and an actual page count rather than four fixed page buttons. Other module links explicitly report that their features are not implemented.
+
+Real CA integration, physical identity proof, certificate delivery and heartbeat ingestion are outside the approved DEMO override. No remote application deployment was performed. Test robots are clearly named DEMO and archived after successful runs; append-only audit history is preserved.

@@ -123,6 +123,7 @@ export function useResource<T>(
   const key = `${api.scope}:${path}`;
   const [state, setState] = useState<{
     key: string;
+    revision?: number;
     data?: T;
     error?: ApiError;
     updatedAt?: number;
@@ -131,13 +132,17 @@ export function useResource<T>(
     if (!path) return;
     let stopped = false;
     let terminal = false;
+    let failures = 0;
+    let timer: ReturnType<typeof setTimeout> | undefined;
     let controller: AbortController | undefined;
     const fetchData = async () => {
+      clearTimeout(timer);
       controller?.abort();
       controller = new AbortController();
       const signal = controller.signal;
       try {
         const data = await api.request<T>(path, { signal });
+        failures = 0;
         if (
           path.startsWith("/certificate-operations/") &&
           data &&
@@ -147,11 +152,13 @@ export function useResource<T>(
         )
           terminal = true;
         if (!stopped && !signal.aborted)
-          setState({ key, data, updatedAt: Date.now() });
+          setState({ key, revision, data, updatedAt: Date.now() });
       } catch (error) {
+        failures += 1;
         if (!stopped && !signal.aborted)
           setState((old) => ({
             key,
+            revision,
             data:
               old.key === key &&
               (!(error instanceof ApiError) ||
@@ -164,19 +171,27 @@ export function useResource<T>(
                 ? error
                 : new ApiError(503, "Unable to load data."),
           }));
+      } finally {
+        if (!stopped && !terminal && !signal.aborted)
+          timer = setTimeout(
+            resume,
+            Math.min(pollMs * 2 ** Math.min(failures, 4), 60000),
+          );
       }
     };
-    void fetchData();
     const resume = () => {
-      if (!terminal && document.visibilityState === "visible") void fetchData();
+      clearTimeout(timer);
+      if (stopped || terminal) return;
+      if (document.visibilityState === "visible") void fetchData();
+      else timer = setTimeout(resume, pollMs);
     };
-    const timer = setInterval(resume, pollMs);
+    void fetchData();
     document.addEventListener("visibilitychange", resume);
     window.addEventListener("online", resume);
     return () => {
       stopped = true;
       controller?.abort();
-      clearInterval(timer);
+      clearTimeout(timer);
       document.removeEventListener("visibilitychange", resume);
       window.removeEventListener("online", resume);
     };
@@ -187,6 +202,7 @@ export function useResource<T>(
     error: current?.error,
     updatedAt: current?.updatedAt,
     loading: !!path && !current,
+    refreshing: !!path && !!current && current.revision !== revision,
   };
 }
 export async function catalog<T>(

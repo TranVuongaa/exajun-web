@@ -20,6 +20,7 @@ fs.mkdirSync(output, { recursive: true });
   const browser = await chromium.launch({ channel: "chrome", headless: true });
   const context = await browser.newContext({
     viewport: { width: 1440, height: 1024 },
+    reducedMotion: "reduce",
   });
   const page = await context.newPage();
   page.setDefaultTimeout(20000);
@@ -59,6 +60,11 @@ fs.mkdirSync(output, { recursive: true });
       fullPage: true,
     });
     console.log("PASS real Clerk login and Registry loaded");
+    if (process.env.REGISTRY_STATES_ONLY === "true") {
+      await verifyStates(page);
+      assert.deepEqual(errors, []);
+      return;
+    }
     // Verify URL persistence and keyboard dismissal before mutating a DEMO record.
     const search = page.getByRole("textbox", {
       name: "Search inventory",
@@ -90,10 +96,10 @@ fs.mkdirSync(output, { recursive: true });
     let dialog = page.getByRole("dialog");
     await dialog.getByLabel("Name", { exact: true }).fill(`UI DEMO ${suffix}`);
     await dialog.getByLabel("Serial", { exact: true }).fill(serial);
-    await dialog
+    const [modelId] = await dialog
       .getByLabel("Model", { exact: true })
       .selectOption({ index: 1 });
-    await dialog
+    const [ownerId] = await dialog
       .getByLabel("Owner", { exact: true })
       .selectOption({ index: 1 });
     await dialog.getByRole("button", { name: "Save", exact: true }).click();
@@ -181,15 +187,13 @@ fs.mkdirSync(output, { recursive: true });
     assert(csv.includes(serial));
     assert(!csv.includes("EX-ARM-001"));
     await page.getByRole("button", { name: "Import CSV", exact: true }).click();
-    await dialog
-      .getByLabel("CSV file")
-      .setInputFiles({
-        name: "invalid.csv",
-        mimeType: "text/csv",
-        buffer: Buffer.from(
-          "name,serial,modelId,ownerId,siteId,tags\nInvalid,BAD,invalid,invalid,,\n",
-        ),
-      });
+    await dialog.getByLabel("CSV file").setInputFiles({
+      name: "invalid.csv",
+      mimeType: "text/csv",
+      buffer: Buffer.from(
+        "name,serial,modelId,ownerId,siteId,tags\nInvalid,BAD,invalid,invalid,,\n",
+      ),
+    });
     await dialog
       .getByRole("button", { name: "Preview CSV", exact: true })
       .click();
@@ -215,6 +219,76 @@ fs.mkdirSync(output, { recursive: true });
     await page.evaluate(() => window.dispatchEvent(new Event("online")));
     await page.getByText(/Stale snapshot/).waitFor({ state: "hidden" });
     console.log("PASS stale data and reconnection");
+    await page.getByRole("button", { name: "Import CSV", exact: true }).click();
+    const importedSerial = `CSV-DEMO-${suffix}`;
+    await dialog.getByLabel("CSV file").setInputFiles({
+      name: "valid.csv",
+      mimeType: "text/csv",
+      buffer: Buffer.from(
+        `name,serial,modelId,ownerId,siteId,tags\n"Robot thử, Việt",${importedSerial},${modelId},${ownerId},,DEMO\n`,
+      ),
+    });
+    await dialog
+      .getByRole("button", { name: "Preview CSV", exact: true })
+      .click();
+    await dialog
+      .getByRole("heading", { name: "1 rows · 0 errors", exact: true })
+      .waitFor();
+    await dialog
+      .getByRole("button", { name: "Confirm import", exact: true })
+      .click();
+    await dialog.waitFor({ state: "hidden" });
+    await search.fill(importedSerial);
+    await page.waitForURL(
+      (url) => url.searchParams.get("q") === importedSerial,
+    );
+    await identity.getByText(importedSerial, { exact: true }).waitFor();
+    await identity
+      .getByRole("button", { name: "Archive Robot", exact: true })
+      .click();
+    await dialog
+      .getByLabel("Reason", { exact: true })
+      .fill("Completed DEMO CSV verification");
+    await dialog.getByRole("button", { name: "Confirm", exact: true }).click();
+    await dialog.waitFor({ state: "hidden" });
+    await identity.getByText(/^Retired$/i).waitFor();
+    console.log("PASS valid Unicode and quoted comma CSV preview/commit");
+    await page.getByRole("button", { name: /^Groups \(/ }).click();
+    await page
+      .getByRole("button", { name: "Create Group", exact: true })
+      .click();
+    const groupName = `UI group ${suffix}`;
+    await dialog.getByLabel("Group name").fill(groupName);
+    await dialog
+      .getByLabel("Description")
+      .fill("Temporary browser verification group");
+    await dialog.getByRole("button", { name: "Save", exact: true }).click();
+    await dialog.waitFor({ state: "hidden" });
+    await page
+      .getByRole("textbox", { name: "Search groups", exact: true })
+      .fill(groupName);
+    const group = page.getByRole("listitem").filter({
+      has: page.getByRole("heading", { name: groupName, exact: true }),
+    });
+    await group
+      .getByRole("button", { name: "Edit group", exact: true })
+      .click();
+    await dialog
+      .getByLabel("Description")
+      .fill("Updated browser verification group");
+    await dialog.getByRole("button", { name: "Save", exact: true }).click();
+    await dialog.waitFor({ state: "hidden" });
+    await group
+      .getByText("Updated browser verification group", { exact: true })
+      .waitFor();
+    await group
+      .getByRole("button", { name: "Delete group", exact: true })
+      .click();
+    await dialog.getByRole("button", { name: "Confirm", exact: true }).click();
+    await dialog.waitFor({ state: "hidden" });
+    await group.waitFor({ state: "hidden" });
+    console.log("PASS group create, edit, delete");
+
     await page.goto(base + "/robots");
     await page.getByRole("heading", { name: /Robot Inventory/ }).waitFor();
     await page
@@ -238,6 +312,21 @@ fs.mkdirSync(output, { recursive: true });
       "Mobile page must not overflow",
     );
     console.log("PASS mobile width");
+
+    await page.setViewportSize({ width: 1440, height: 1024 });
+    await page.getByLabel(/^Notifications/).click();
+    const notifications = page.locator("details").filter({
+      has: page.getByRole("heading", { name: "Notifications", exact: true }),
+    });
+    await notifications.locator("div > button").first().click();
+    await page.getByLabel(/^Notifications/).click();
+    await page
+      .locator("summary")
+      .filter({ hasText: /administrator/i })
+      .click();
+    await page.getByRole("button", { name: "Sign out", exact: true }).click();
+    await page.waitForURL((url) => url.pathname.startsWith("/sign-in"));
+    console.log("PASS notifications and sign out");
     assert.deepEqual(errors, [], "No browser errors");
   } catch (error) {
     await page.screenshot({
@@ -253,3 +342,130 @@ fs.mkdirSync(output, { recursive: true });
   console.error(error.message);
   process.exit(1);
 });
+
+async function verifyStates(page) {
+  const identity = page.getByRole("region", { name: /— Robot Identity/ });
+  await identity
+    .getByRole("button", { name: "Edit Identity", exact: true })
+    .click();
+  const dialog = page.getByRole("dialog");
+  await dialog
+    .getByLabel("Name", { exact: true })
+    .fill("Unsaved conflict draft");
+  await page.route("**/api/v1/robots/*", (route) =>
+    route.request().method() === "PATCH"
+      ? route.fulfill({
+          status: 409,
+          contentType: "application/json",
+          body: JSON.stringify({ message: "Verification version conflict" }),
+        })
+      : route.continue(),
+  );
+  await dialog.getByRole("button", { name: "Save", exact: true }).click();
+  await dialog.getByRole("alert").waitFor();
+  assert.equal(
+    await dialog.getByLabel("Name", { exact: true }).inputValue(),
+    "Unsaved conflict draft",
+  );
+  await dialog
+    .getByRole("button", { name: "Reload latest version", exact: true })
+    .click();
+  await dialog.getByRole("status").waitFor();
+  assert.equal(
+    await dialog.getByLabel("Name", { exact: true }).inputValue(),
+    "Unsaved conflict draft",
+  );
+  await dialog.getByRole("button", { name: "Cancel", exact: true }).click();
+  await page.unroute("**/api/v1/robots/*");
+  console.log("PASS 409 preserves draft through explicit version reload");
+  const search = page.getByRole("textbox", {
+    name: "Search inventory",
+    exact: true,
+  });
+  await search.fill("NO-SUCH-ROBOT-VERIFICATION");
+  await page.getByText(/No robots match these filters/).waitFor();
+  await page.getByRole("button", { name: /Clear filters/ }).click();
+  await page.getByRole("button", { name: "Next page", exact: true }).click();
+  await page.waitForURL((url) => url.searchParams.get("page") === "2");
+  await page
+    .getByRole("button", { name: "Previous page", exact: true })
+    .click();
+  await page.waitForURL((url) => url.searchParams.get("page") === "1");
+  await page.getByRole("button", { name: "Robot ID", exact: false }).click();
+  await page.waitForURL(
+    (url) => url.searchParams.get("sort") === "displayId:desc",
+  );
+  await page
+    .getByRole("checkbox", {
+      name: "Select all robots on this page",
+      exact: true,
+    })
+    .check();
+  await page.getByText(/^6 selected/).waitFor();
+  await page
+    .getByRole("button", { name: "Clear selection", exact: true })
+    .click();
+  console.log("PASS empty state, pagination, sort, selection");
+  await page.route("**/api/v1/me", async (route) => {
+    const response = await route.fetch();
+    const data = await response.json();
+    await route.fulfill({
+      response,
+      json: { ...data, role: "viewer", permissions: ["read", "export"] },
+    });
+  });
+  await page.goto(base + "/robots");
+  await page.getByRole("heading", { name: /Robot Inventory/ }).waitFor();
+  await identity.getByRole("heading", { name: /Robot Identity/ }).waitFor();
+  assert.equal(
+    await page
+      .getByRole("button", { name: "Register Robot", exact: true })
+      .count(),
+    0,
+  );
+  assert.equal(
+    await page
+      .getByRole("button", { name: "Edit Identity", exact: true })
+      .count(),
+    0,
+  );
+  await page.unroute("**/api/v1/me");
+  await page.route("**/api/v1/robots/*", (route) =>
+    route.fulfill({
+      status: 403,
+      contentType: "application/json",
+      body: JSON.stringify({ message: "Verification permission denied" }),
+    }),
+  );
+  await page.goto(base + "/robots");
+  await page
+    .getByText("Verification permission denied", { exact: true })
+    .waitFor();
+  assert.equal(
+    await page.getByText("EX-ARM-001", { exact: true }).count(),
+    1,
+    "Denied detail must clear private snapshot; inventory retains its authorized row",
+  );
+  await page.unroute("**/api/v1/robots/*");
+  console.log(
+    "PASS viewer action gating and denied detail clears snapshot (test-only response stubs; backend authorization separately tested)",
+  );
+  await page.goto(base + "/robots");
+  await page
+    .getByRole("region", { name: "Recent Audit Events", exact: true })
+    .getByRole("list")
+    .waitFor();
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.evaluate(() => scrollTo({ top: 0, behavior: "instant" }));
+  await page.screenshot({
+    path: path.join(output, "mobile.png"),
+    fullPage: true,
+    animations: "disabled",
+  });
+  assert.equal(
+    await page
+      .getByRole("heading", { name: "Robot Registry", exact: true })
+      .count(),
+    1,
+  );
+}

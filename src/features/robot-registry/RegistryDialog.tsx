@@ -72,6 +72,9 @@ export function RegistryDialog({
   const { kind, robot, group, request } = dialog;
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<ApiError>();
+  const [modelId, setModelId] = useState(robot?.model.id ?? "");
+  const [ownerId, setOwnerId] = useState(robot?.owner.id ?? "");
+  const [siteId, setSiteId] = useState(robot?.site?.id ?? "");
   const [version, setVersion] = useState(
     request?.version ?? robot?.version ?? group?.version ?? 1,
   );
@@ -311,7 +314,8 @@ export function RegistryDialog({
                 aria-label="Model"
                 name="modelId"
                 required
-                defaultValue={robot?.model.id ?? ""}
+                value={modelId}
+                onChange={(event) => setModelId(event.target.value)}
                 disabled={robot?.lifecycle === "active"}
               >
                 <option value="">Select model</option>
@@ -328,7 +332,8 @@ export function RegistryDialog({
                 aria-label="Owner"
                 name="ownerId"
                 required
-                defaultValue={robot?.owner.id ?? ""}
+                value={ownerId}
+                onChange={(event) => setOwnerId(event.target.value)}
               >
                 <option value="">Select owner</option>
                 {owners.map((o) => (
@@ -343,7 +348,8 @@ export function RegistryDialog({
               <select
                 aria-label="Site (optional)"
                 name="siteId"
-                defaultValue={robot?.site?.id ?? ""}
+                value={siteId}
+                onChange={(event) => setSiteId(event.target.value)}
               >
                 <option value="">Unassigned</option>
                 {sites.map((site) => (
