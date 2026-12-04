@@ -168,7 +168,7 @@ export function ExajunDashboard() {
             {navigation.map(({ label, icon: Icon, target }) => (
               <a
                 key={label}
-                href={`#${target}`}
+                href={label === "Robots" ? "/robots" : `#${target}`}
                 className={`${s.navItem} ${activeNav === label ? s.activeNav : ""}`}
                 aria-current={activeNav === label ? "location" : undefined}
                 onClick={() => {

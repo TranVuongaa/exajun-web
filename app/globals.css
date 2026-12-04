@@ -148,3 +148,12 @@ a {
     animation: none !important;
   }
 }
+
+/* Registry layout additions approved in plan 02. */
+:root {
+  --registry-sidebar-width: 220px;
+  --registry-topbar-height: 60px;
+  --registry-detail-min: 360px;
+  --registry-table-min: 700px;
+  --registry-dialog-width: 620px;
+}

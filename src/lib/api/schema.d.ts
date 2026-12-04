@@ -33,7 +33,7 @@ export interface paths {
         };
         /**
          * Read current account and organization
-         * @description Requires viewer or higher. Data is scoped to the current organization.
+         * @description Requires viewer or higher. Data is scoped to the current organization. Development examples are synthetic. Seed catalogs with npm run db:seed. Use a Clerk session token from the same development instance; copy resource IDs and versions from current list/detail responses. Send a fresh Idempotency-Key for each new operation and reuse it only for a retry.
          */
         get: operations["RegistryController_me"];
         put?: never;
@@ -53,7 +53,7 @@ export interface paths {
         };
         /**
          * Read counts and demo marker
-         * @description Requires viewer or higher. Data is scoped to the current organization.
+         * @description Requires viewer or higher. Data is scoped to the current organization. Development examples are synthetic. Seed catalogs with npm run db:seed. Use a Clerk session token from the same development instance; copy resource IDs and versions from current list/detail responses. Send a fresh Idempotency-Key for each new operation and reuse it only for a retry.
          */
         get: operations["RegistryController_summary"];
         put?: never;
@@ -71,7 +71,10 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        /** Search robots, sites and groups */
+        /**
+         * Search robots, sites and groups
+         * @description Development examples are synthetic. Seed catalogs with npm run db:seed. Use a Clerk session token from the same development instance; copy resource IDs and versions from current list/detail responses. Send a fresh Idempotency-Key for each new operation and reuse it only for a retry.
+         */
         get: operations["RegistryController_search"];
         put?: never;
         post?: never;
@@ -90,13 +93,13 @@ export interface paths {
         };
         /**
          * Search, filter, sort and paginate inventory
-         * @description Requires viewer or higher. Data is scoped to the current organization.
+         * @description Requires viewer or higher. Data is scoped to the current organization. Development examples are synthetic. Seed catalogs with npm run db:seed. Use a Clerk session token from the same development instance; copy resource IDs and versions from current list/detail responses. Send a fresh Idempotency-Key for each new operation and reuse it only for a retry.
          */
         get: operations["RegistryController_list"];
         put?: never;
         /**
          * Register a pending robot
-         * @description Requires operator or higher. Data is scoped to the current organization.
+         * @description Requires operator or higher. Data is scoped to the current organization. Development examples are synthetic. Seed catalogs with npm run db:seed. Use a Clerk session token from the same development instance; copy resource IDs and versions from current list/detail responses. Send a fresh Idempotency-Key for each new operation and reuse it only for a retry.
          */
         post: operations["RegistryController_register"];
         delete?: never;
@@ -112,7 +115,10 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        /** Export filtered robots or selected IDs */
+        /**
+         * Export filtered robots or selected IDs
+         * @description Development examples are synthetic. Seed catalogs with npm run db:seed. Use a Clerk session token from the same development instance; copy resource IDs and versions from current list/detail responses. Send a fresh Idempotency-Key for each new operation and reuse it only for a retry.
+         */
         get: operations["RegistryController_export"];
         put?: never;
         post?: never;
@@ -131,7 +137,7 @@ export interface paths {
         };
         /**
          * Read identity, groups, certificate and onboarding
-         * @description Requires viewer or higher. Data is scoped to the current organization.
+         * @description Requires viewer or higher. Data is scoped to the current organization. Development examples are synthetic. Seed catalogs with npm run db:seed. Use a Clerk session token from the same development instance; copy resource IDs and versions from current list/detail responses. Send a fresh Idempotency-Key for each new operation and reuse it only for a retry.
          */
         get: operations["RegistryController_robot"];
         put?: never;
@@ -141,7 +147,7 @@ export interface paths {
         head?: never;
         /**
          * Edit robot identity
-         * @description Requires operator or higher. Data is scoped to the current organization.
+         * @description Requires operator or higher. Data is scoped to the current organization. Development examples are synthetic. Seed catalogs with npm run db:seed. Use a Clerk session token from the same development instance; copy resource IDs and versions from current list/detail responses. Send a fresh Idempotency-Key for each new operation and reuse it only for a retry.
          */
         patch: operations["RegistryController_edit"];
         trace?: never;
@@ -157,7 +163,7 @@ export interface paths {
         put?: never;
         /**
          * Archive robot and revoke synthetic credentials
-         * @description Requires administrator or higher. Data is scoped to the current organization.
+         * @description Requires administrator or higher. Data is scoped to the current organization. Development examples are synthetic. Seed catalogs with npm run db:seed. Use a Clerk session token from the same development instance; copy resource IDs and versions from current list/detail responses. Send a fresh Idempotency-Key for each new operation and reuse it only for a retry.
          */
         post: operations["RegistryController_archive"];
         delete?: never;
@@ -175,7 +181,7 @@ export interface paths {
         };
         /**
          * List robot-models
-         * @description Requires viewer or higher. Data is scoped to the current organization.
+         * @description Requires viewer or higher. Data is scoped to the current organization. Development examples are synthetic. Seed catalogs with npm run db:seed. Use a Clerk session token from the same development instance; copy resource IDs and versions from current list/detail responses. Send a fresh Idempotency-Key for each new operation and reuse it only for a retry.
          */
         get: operations["RegistryController_robotmodels"];
         put?: never;
@@ -195,7 +201,7 @@ export interface paths {
         };
         /**
          * List owners
-         * @description Requires viewer or higher. Data is scoped to the current organization.
+         * @description Requires viewer or higher. Data is scoped to the current organization. Development examples are synthetic. Seed catalogs with npm run db:seed. Use a Clerk session token from the same development instance; copy resource IDs and versions from current list/detail responses. Send a fresh Idempotency-Key for each new operation and reuse it only for a retry.
          */
         get: operations["RegistryController_owners"];
         put?: never;
@@ -215,7 +221,7 @@ export interface paths {
         };
         /**
          * List sites
-         * @description Requires viewer or higher. Data is scoped to the current organization.
+         * @description Requires viewer or higher. Data is scoped to the current organization. Development examples are synthetic. Seed catalogs with npm run db:seed. Use a Clerk session token from the same development instance; copy resource IDs and versions from current list/detail responses. Send a fresh Idempotency-Key for each new operation and reuse it only for a retry.
          */
         get: operations["RegistryController_sites"];
         put?: never;
@@ -235,13 +241,13 @@ export interface paths {
         };
         /**
          * List groups and member counts
-         * @description Requires viewer or higher. Data is scoped to the current organization.
+         * @description Requires viewer or higher. Data is scoped to the current organization. Development examples are synthetic. Seed catalogs with npm run db:seed. Use a Clerk session token from the same development instance; copy resource IDs and versions from current list/detail responses. Send a fresh Idempotency-Key for each new operation and reuse it only for a retry.
          */
         get: operations["RegistryController_groups"];
         put?: never;
         /**
          * Create group
-         * @description Requires operator or higher. Data is scoped to the current organization.
+         * @description Requires operator or higher. Data is scoped to the current organization. Development examples are synthetic. Seed catalogs with npm run db:seed. Use a Clerk session token from the same development instance; copy resource IDs and versions from current list/detail responses. Send a fresh Idempotency-Key for each new operation and reuse it only for a retry.
          */
         post: operations["RegistryController_createGroup"];
         delete?: never;
@@ -262,14 +268,14 @@ export interface paths {
         post?: never;
         /**
          * Delete empty group
-         * @description Requires operator or higher. Data is scoped to the current organization.
+         * @description Requires operator or higher. Data is scoped to the current organization. Development examples are synthetic. Seed catalogs with npm run db:seed. Use a Clerk session token from the same development instance; copy resource IDs and versions from current list/detail responses. Send a fresh Idempotency-Key for each new operation and reuse it only for a retry.
          */
         delete: operations["RegistryController_deleteGroup"];
         options?: never;
         head?: never;
         /**
          * Edit group
-         * @description Requires operator or higher. Data is scoped to the current organization.
+         * @description Requires operator or higher. Data is scoped to the current organization. Development examples are synthetic. Seed catalogs with npm run db:seed. Use a Clerk session token from the same development instance; copy resource IDs and versions from current list/detail responses. Send a fresh Idempotency-Key for each new operation and reuse it only for a retry.
          */
         patch: operations["RegistryController_editGroup"];
         trace?: never;
@@ -284,7 +290,7 @@ export interface paths {
         get?: never;
         /**
          * Replace group assignments atomically
-         * @description Requires operator or higher. Data is scoped to the current organization.
+         * @description Requires operator or higher. Data is scoped to the current organization. Development examples are synthetic. Seed catalogs with npm run db:seed. Use a Clerk session token from the same development instance; copy resource IDs and versions from current list/detail responses. Send a fresh Idempotency-Key for each new operation and reuse it only for a retry.
          */
         put: operations["RegistryController_assign"];
         post?: never;
@@ -303,7 +309,7 @@ export interface paths {
         };
         /**
          * List registration requests
-         * @description Requires viewer or higher. Data is scoped to the current organization.
+         * @description Requires viewer or higher. Data is scoped to the current organization. Development examples are synthetic. Seed catalogs with npm run db:seed. Use a Clerk session token from the same development instance; copy resource IDs and versions from current list/detail responses. Send a fresh Idempotency-Key for each new operation and reuse it only for a retry.
          */
         get: operations["RegistryController_requests"];
         put?: never;
@@ -325,7 +331,7 @@ export interface paths {
         put?: never;
         /**
          * Resubmit rejected registration
-         * @description Requires operator or higher. Data is scoped to the current organization.
+         * @description Requires operator or higher. Data is scoped to the current organization. Development examples are synthetic. Seed catalogs with npm run db:seed. Use a Clerk session token from the same development instance; copy resource IDs and versions from current list/detail responses. Send a fresh Idempotency-Key for each new operation and reuse it only for a retry.
          */
         post: operations["RegistryController_resubmit"];
         delete?: never;
@@ -345,7 +351,7 @@ export interface paths {
         put?: never;
         /**
          * Approve request without implying verified identity
-         * @description Requires administrator or higher. Data is scoped to the current organization.
+         * @description Requires administrator or higher. Data is scoped to the current organization. Development examples are synthetic. Seed catalogs with npm run db:seed. Use a Clerk session token from the same development instance; copy resource IDs and versions from current list/detail responses. Send a fresh Idempotency-Key for each new operation and reuse it only for a retry.
          */
         post: operations["RegistryController_approve"];
         delete?: never;
@@ -365,7 +371,7 @@ export interface paths {
         put?: never;
         /**
          * Reject pending registration
-         * @description Requires administrator or higher. Data is scoped to the current organization.
+         * @description Requires administrator or higher. Data is scoped to the current organization. Development examples are synthetic. Seed catalogs with npm run db:seed. Use a Clerk session token from the same development instance; copy resource IDs and versions from current list/detail responses. Send a fresh Idempotency-Key for each new operation and reuse it only for a retry.
          */
         post: operations["RegistryController_reject"];
         delete?: never;
@@ -385,7 +391,7 @@ export interface paths {
         put?: never;
         /**
          * Record simulated identity verification (DEMO only)
-         * @description Requires administrator or higher. Data is scoped to the current organization.
+         * @description Requires administrator or higher. Data is scoped to the current organization. Development examples are synthetic. Seed catalogs with npm run db:seed. Use a Clerk session token from the same development instance; copy resource IDs and versions from current list/detail responses. Send a fresh Idempotency-Key for each new operation and reuse it only for a retry.
          */
         post: operations["RegistryController_verify"];
         delete?: never;
@@ -401,7 +407,10 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        /** Read public certificate metadata and latest operation */
+        /**
+         * Read public certificate metadata and latest operation
+         * @description Development examples are synthetic. Seed catalogs with npm run db:seed. Use a Clerk session token from the same development instance; copy resource IDs and versions from current list/detail responses. Send a fresh Idempotency-Key for each new operation and reuse it only for a retry.
+         */
         get: operations["RegistryController_credentials"];
         put?: never;
         post?: never;
@@ -422,7 +431,7 @@ export interface paths {
         put?: never;
         /**
          * Queue synthetic certificate issuance or rotation
-         * @description Administrator, DEMO only. No real device is contacted. Poll the Location URL for completion.
+         * @description Administrator, DEMO only. No real device is contacted. Poll the Location URL for completion. Development examples are synthetic. Seed catalogs with npm run db:seed. Use a Clerk session token from the same development instance; copy resource IDs and versions from current list/detail responses. Send a fresh Idempotency-Key for each new operation and reuse it only for a retry.
          */
         post: operations["RegistryController_certificate"];
         delete?: never;
@@ -440,7 +449,7 @@ export interface paths {
         };
         /**
          * Read persisted certificate operation
-         * @description Requires viewer or higher. Data is scoped to the current organization.
+         * @description Requires viewer or higher. Data is scoped to the current organization. Development examples are synthetic. Seed catalogs with npm run db:seed. Use a Clerk session token from the same development instance; copy resource IDs and versions from current list/detail responses. Send a fresh Idempotency-Key for each new operation and reuse it only for a retry.
          */
         get: operations["RegistryController_operation"];
         put?: never;
@@ -460,7 +469,7 @@ export interface paths {
         };
         /**
          * Read immutable audit history
-         * @description Requires viewer or higher. Data is scoped to the current organization.
+         * @description Requires viewer or higher. Data is scoped to the current organization. Development examples are synthetic. Seed catalogs with npm run db:seed. Use a Clerk session token from the same development instance; copy resource IDs and versions from current list/detail responses. Send a fresh Idempotency-Key for each new operation and reuse it only for a retry.
          */
         get: operations["RegistryController_audit"];
         put?: never;
@@ -480,7 +489,7 @@ export interface paths {
         };
         /**
          * Read current user notifications
-         * @description Requires viewer or higher. Data is scoped to the current organization.
+         * @description Requires viewer or higher. Data is scoped to the current organization. Development examples are synthetic. Seed catalogs with npm run db:seed. Use a Clerk session token from the same development instance; copy resource IDs and versions from current list/detail responses. Send a fresh Idempotency-Key for each new operation and reuse it only for a retry.
          */
         get: operations["RegistryController_notifications"];
         put?: never;
@@ -506,7 +515,7 @@ export interface paths {
         head?: never;
         /**
          * Mark notification read
-         * @description Requires viewer or higher. Data is scoped to the current organization.
+         * @description Requires viewer or higher. Data is scoped to the current organization. Development examples are synthetic. Seed catalogs with npm run db:seed. Use a Clerk session token from the same development instance; copy resource IDs and versions from current list/detail responses. Send a fresh Idempotency-Key for each new operation and reuse it only for a retry.
          */
         patch: operations["RegistryController_read"];
         trace?: never;
@@ -522,7 +531,7 @@ export interface paths {
         put?: never;
         /**
          * Validate and stage CSV without creating robots
-         * @description Operator or administrator. UTF-8 headers: name,serial,modelId,ownerId,siteId,tags. Maximum 1000 rows / 2 MB. Pipe-separated tags. Preview expires in 24 hours.
+         * @description Operator or administrator. UTF-8 headers: name,serial,modelId,ownerId,siteId,tags. Maximum 1000 rows / 2 MB. Pipe-separated tags. Preview expires in 24 hours. Development examples are synthetic. Seed catalogs with npm run db:seed. Use a Clerk session token from the same development instance; copy resource IDs and versions from current list/detail responses. Send a fresh Idempotency-Key for each new operation and reuse it only for a retry.
          */
         post: operations["RegistryController_preview"];
         delete?: never;
@@ -542,7 +551,7 @@ export interface paths {
         put?: never;
         /**
          * Commit CSV preview atomically
-         * @description Requires operator or higher. Data is scoped to the current organization.
+         * @description Requires operator or higher. Data is scoped to the current organization. Development examples are synthetic. Seed catalogs with npm run db:seed. Use a Clerk session token from the same development instance; copy resource IDs and versions from current list/detail responses. Send a fresh Idempotency-Key for each new operation and reuse it only for a retry.
          */
         post: operations["RegistryController_commit"];
         delete?: never;
@@ -564,8 +573,23 @@ export interface components {
             message: string;
             requestId: string;
         };
-        MeDto: {
+        MembershipDto: {
             /** Format: uuid */
+            orgId: string;
+            name: string;
+            /** @enum {string} */
+            role: "viewer" | "operator" | "administrator";
+            demo: boolean;
+        };
+        MeDto: {
+            orgs: components["schemas"]["MembershipDto"][];
+            activeMembership: components["schemas"]["MembershipDto"];
+            /** @description Allowed actions: read, export, register, edit, import, manageGroups, reviewRequests, verifyIdentity, manageCertificates, archive. */
+            permissions: string[];
+            /**
+             * @description Clerk user ID.
+             * @example user_demo
+             */
             userId: string;
             /** Format: uuid */
             orgId: string;
@@ -593,18 +617,39 @@ export interface components {
             kind: "robot" | "site" | "group";
             label: string;
         };
+        RequestDto: {
+            /** Format: uuid */
+            id: string;
+            /** Format: uuid */
+            robotId: string;
+            robotName: string;
+            displayId: string;
+            /** @enum {string} */
+            status: "pending" | "approved" | "rejected";
+            requestedBy: string;
+            /** Format: date-time */
+            requestedAt: string;
+            reason: string | null;
+            decidedBy: string | null;
+            /** Format: date-time */
+            decidedAt: string | null;
+            version: number;
+        };
+        CapabilityDto: {
+            /** @example joint_motion */
+            code: string;
+            /** @example Six axes (6-DOF) */
+            label: string;
+            /** @example 6 */
+            axes?: number;
+        };
         ModelDto: {
             /** Format: uuid */
             id: string;
             name: string;
             /** @example Industrial Arm */
             type: string;
-            /**
-             * @example [
-             *       "Six axes (6-DOF)"
-             *     ]
-             */
-            capabilities: string[];
+            capabilities: components["schemas"]["CapabilityDto"][];
         };
         CatalogDto: {
             /** Format: uuid */
@@ -620,8 +665,13 @@ export interface components {
             lineName: string;
         };
         CertificateDto: {
+            /** @description Synthetic DEMO serial; real serial requires a configured CA. */
+            serial: string | null;
+            issuerReference: string | null;
+            /** @description Always null for synthetic demo certificates. */
+            publicCertificate: string | null;
             /** @enum {string} */
-            status: "valid" | "expired" | "revoked" | "missing";
+            status: "valid" | "expired" | "revoked" | "missing" | "rotation_pending";
             fingerprint: string | null;
             /** Format: date-time */
             issuedAt: string | null;
@@ -644,6 +694,10 @@ export interface components {
             /** Format: uuid */
             id: string;
             name: string;
+            registrationRequest: components["schemas"]["RequestDto"] | null;
+            /** Format: date-time */
+            verifiedAt: string | null;
+            verifiedBy: string | null;
             /** @example R-001 */
             displayId: string;
             serial: string;
@@ -657,7 +711,7 @@ export interface components {
             connectivity: "online" | "offline" | "unknown";
             /** Format: date-time */
             lastSeenAt: string | null;
-            capabilities: string[];
+            capabilities: components["schemas"]["CapabilityDto"][];
             tags: string[];
             groups: components["schemas"]["CatalogDto"][];
             imageUrl: string | null;
@@ -750,22 +804,12 @@ export interface components {
         AssignGroupsDto: {
             /** @example 1 */
             version: number;
+            /**
+             * @example [
+             *       "50000000-0000-4000-8000-000000000001"
+             *     ]
+             */
             groupIds: string[];
-        };
-        RequestDto: {
-            /** Format: uuid */
-            id: string;
-            /** Format: uuid */
-            robotId: string;
-            robotName: string;
-            displayId: string;
-            /** @enum {string} */
-            status: "pending" | "approved" | "rejected";
-            requestedBy: string;
-            /** Format: date-time */
-            requestedAt: string;
-            reason: string | null;
-            version: number;
         };
         VerifyDto: {
             /** @example 1 */
@@ -799,6 +843,14 @@ export interface components {
             csr?: string;
         };
         AuditDto: {
+            resourceType: string;
+            /** Format: uuid */
+            resourceId: string | null;
+            /** Format: uuid */
+            requestId: string;
+            safeChanges: {
+                [key: string]: string;
+            };
             /** Format: uuid */
             id: string;
             robotId: string | null;
@@ -826,6 +878,7 @@ export interface components {
         };
         PreviewErrorDto: {
             row: number;
+            column?: string;
             message: string;
         };
         PreviewDto: {
@@ -897,6 +950,14 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
+                    /**
+                     * @example {
+                     *       "statusCode": 400,
+                     *       "code": "VALIDATION_ERROR",
+                     *       "message": "Check required fields and values.",
+                     *       "requestId": "dev-request-001"
+                     *     }
+                     */
                     "application/json": components["schemas"]["ErrorDto"];
                 };
             };
@@ -906,6 +967,14 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
+                    /**
+                     * @example {
+                     *       "statusCode": 401,
+                     *       "code": "UNAUTHORIZED",
+                     *       "message": "A Clerk session token is required.",
+                     *       "requestId": "dev-request-001"
+                     *     }
+                     */
                     "application/json": components["schemas"]["ErrorDto"];
                 };
             };
@@ -915,6 +984,14 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
+                    /**
+                     * @example {
+                     *       "statusCode": 403,
+                     *       "code": "FORBIDDEN",
+                     *       "message": "This operation requires administrator permission.",
+                     *       "requestId": "dev-request-001"
+                     *     }
+                     */
                     "application/json": components["schemas"]["ErrorDto"];
                 };
             };
@@ -924,6 +1001,14 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
+                    /**
+                     * @example {
+                     *       "statusCode": 404,
+                     *       "code": "NOT_FOUND",
+                     *       "message": "Robot not found.",
+                     *       "requestId": "dev-request-001"
+                     *     }
+                     */
                     "application/json": components["schemas"]["ErrorDto"];
                 };
             };
@@ -933,6 +1018,14 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
+                    /**
+                     * @example {
+                     *       "statusCode": 409,
+                     *       "code": "CONFLICT",
+                     *       "message": "This robot changed. Reload and review your changes.",
+                     *       "requestId": "dev-request-001"
+                     *     }
+                     */
                     "application/json": components["schemas"]["ErrorDto"];
                 };
             };
@@ -942,6 +1035,14 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
+                    /**
+                     * @example {
+                     *       "statusCode": 503,
+                     *       "code": "UNAVAILABLE",
+                     *       "message": "Database unavailable. Check configuration and retry.",
+                     *       "requestId": "dev-request-001"
+                     *     }
+                     */
                     "application/json": components["schemas"]["ErrorDto"];
                 };
             };
@@ -973,6 +1074,14 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
+                    /**
+                     * @example {
+                     *       "statusCode": 400,
+                     *       "code": "VALIDATION_ERROR",
+                     *       "message": "Check required fields and values.",
+                     *       "requestId": "dev-request-001"
+                     *     }
+                     */
                     "application/json": components["schemas"]["ErrorDto"];
                 };
             };
@@ -982,6 +1091,14 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
+                    /**
+                     * @example {
+                     *       "statusCode": 401,
+                     *       "code": "UNAUTHORIZED",
+                     *       "message": "A Clerk session token is required.",
+                     *       "requestId": "dev-request-001"
+                     *     }
+                     */
                     "application/json": components["schemas"]["ErrorDto"];
                 };
             };
@@ -991,6 +1108,14 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
+                    /**
+                     * @example {
+                     *       "statusCode": 403,
+                     *       "code": "FORBIDDEN",
+                     *       "message": "This operation requires administrator permission.",
+                     *       "requestId": "dev-request-001"
+                     *     }
+                     */
                     "application/json": components["schemas"]["ErrorDto"];
                 };
             };
@@ -1000,6 +1125,14 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
+                    /**
+                     * @example {
+                     *       "statusCode": 404,
+                     *       "code": "NOT_FOUND",
+                     *       "message": "Robot not found.",
+                     *       "requestId": "dev-request-001"
+                     *     }
+                     */
                     "application/json": components["schemas"]["ErrorDto"];
                 };
             };
@@ -1009,6 +1142,14 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
+                    /**
+                     * @example {
+                     *       "statusCode": 409,
+                     *       "code": "CONFLICT",
+                     *       "message": "This robot changed. Reload and review your changes.",
+                     *       "requestId": "dev-request-001"
+                     *     }
+                     */
                     "application/json": components["schemas"]["ErrorDto"];
                 };
             };
@@ -1018,6 +1159,14 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
+                    /**
+                     * @example {
+                     *       "statusCode": 503,
+                     *       "code": "UNAVAILABLE",
+                     *       "message": "Database unavailable. Check configuration and retry.",
+                     *       "requestId": "dev-request-001"
+                     *     }
+                     */
                     "application/json": components["schemas"]["ErrorDto"];
                 };
             };
@@ -1052,6 +1201,14 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
+                    /**
+                     * @example {
+                     *       "statusCode": 400,
+                     *       "code": "VALIDATION_ERROR",
+                     *       "message": "Check required fields and values.",
+                     *       "requestId": "dev-request-001"
+                     *     }
+                     */
                     "application/json": components["schemas"]["ErrorDto"];
                 };
             };
@@ -1061,6 +1218,14 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
+                    /**
+                     * @example {
+                     *       "statusCode": 401,
+                     *       "code": "UNAUTHORIZED",
+                     *       "message": "A Clerk session token is required.",
+                     *       "requestId": "dev-request-001"
+                     *     }
+                     */
                     "application/json": components["schemas"]["ErrorDto"];
                 };
             };
@@ -1070,6 +1235,14 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
+                    /**
+                     * @example {
+                     *       "statusCode": 403,
+                     *       "code": "FORBIDDEN",
+                     *       "message": "This operation requires administrator permission.",
+                     *       "requestId": "dev-request-001"
+                     *     }
+                     */
                     "application/json": components["schemas"]["ErrorDto"];
                 };
             };
@@ -1079,6 +1252,14 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
+                    /**
+                     * @example {
+                     *       "statusCode": 404,
+                     *       "code": "NOT_FOUND",
+                     *       "message": "Robot not found.",
+                     *       "requestId": "dev-request-001"
+                     *     }
+                     */
                     "application/json": components["schemas"]["ErrorDto"];
                 };
             };
@@ -1088,6 +1269,14 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
+                    /**
+                     * @example {
+                     *       "statusCode": 409,
+                     *       "code": "CONFLICT",
+                     *       "message": "This robot changed. Reload and review your changes.",
+                     *       "requestId": "dev-request-001"
+                     *     }
+                     */
                     "application/json": components["schemas"]["ErrorDto"];
                 };
             };
@@ -1097,6 +1286,14 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
+                    /**
+                     * @example {
+                     *       "statusCode": 503,
+                     *       "code": "UNAVAILABLE",
+                     *       "message": "Database unavailable. Check configuration and retry.",
+                     *       "requestId": "dev-request-001"
+                     *     }
+                     */
                     "application/json": components["schemas"]["ErrorDto"];
                 };
             };
@@ -1141,6 +1338,14 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
+                    /**
+                     * @example {
+                     *       "statusCode": 400,
+                     *       "code": "VALIDATION_ERROR",
+                     *       "message": "Check required fields and values.",
+                     *       "requestId": "dev-request-001"
+                     *     }
+                     */
                     "application/json": components["schemas"]["ErrorDto"];
                 };
             };
@@ -1150,6 +1355,14 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
+                    /**
+                     * @example {
+                     *       "statusCode": 401,
+                     *       "code": "UNAUTHORIZED",
+                     *       "message": "A Clerk session token is required.",
+                     *       "requestId": "dev-request-001"
+                     *     }
+                     */
                     "application/json": components["schemas"]["ErrorDto"];
                 };
             };
@@ -1159,6 +1372,14 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
+                    /**
+                     * @example {
+                     *       "statusCode": 403,
+                     *       "code": "FORBIDDEN",
+                     *       "message": "This operation requires administrator permission.",
+                     *       "requestId": "dev-request-001"
+                     *     }
+                     */
                     "application/json": components["schemas"]["ErrorDto"];
                 };
             };
@@ -1168,6 +1389,14 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
+                    /**
+                     * @example {
+                     *       "statusCode": 404,
+                     *       "code": "NOT_FOUND",
+                     *       "message": "Robot not found.",
+                     *       "requestId": "dev-request-001"
+                     *     }
+                     */
                     "application/json": components["schemas"]["ErrorDto"];
                 };
             };
@@ -1177,6 +1406,14 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
+                    /**
+                     * @example {
+                     *       "statusCode": 409,
+                     *       "code": "CONFLICT",
+                     *       "message": "This robot changed. Reload and review your changes.",
+                     *       "requestId": "dev-request-001"
+                     *     }
+                     */
                     "application/json": components["schemas"]["ErrorDto"];
                 };
             };
@@ -1186,6 +1423,14 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
+                    /**
+                     * @example {
+                     *       "statusCode": 503,
+                     *       "code": "UNAVAILABLE",
+                     *       "message": "Database unavailable. Check configuration and retry.",
+                     *       "requestId": "dev-request-001"
+                     *     }
+                     */
                     "application/json": components["schemas"]["ErrorDto"];
                 };
             };
@@ -1205,6 +1450,16 @@ export interface operations {
         };
         requestBody: {
             content: {
+                /**
+                 * @example {
+                 *       "name": "EXA Arm A25",
+                 *       "serial": "EX-ARM-025",
+                 *       "modelId": "20000000-0000-4000-8000-000000000001",
+                 *       "ownerId": "30000000-0000-4000-8000-000000000001",
+                 *       "siteId": {},
+                 *       "tags": []
+                 *     }
+                 */
                 "application/json": components["schemas"]["RegisterRobotDto"];
             };
         };
@@ -1223,6 +1478,14 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
+                    /**
+                     * @example {
+                     *       "statusCode": 400,
+                     *       "code": "VALIDATION_ERROR",
+                     *       "message": "Check required fields and values.",
+                     *       "requestId": "dev-request-001"
+                     *     }
+                     */
                     "application/json": components["schemas"]["ErrorDto"];
                 };
             };
@@ -1232,6 +1495,14 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
+                    /**
+                     * @example {
+                     *       "statusCode": 401,
+                     *       "code": "UNAUTHORIZED",
+                     *       "message": "A Clerk session token is required.",
+                     *       "requestId": "dev-request-001"
+                     *     }
+                     */
                     "application/json": components["schemas"]["ErrorDto"];
                 };
             };
@@ -1241,6 +1512,14 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
+                    /**
+                     * @example {
+                     *       "statusCode": 403,
+                     *       "code": "FORBIDDEN",
+                     *       "message": "This operation requires administrator permission.",
+                     *       "requestId": "dev-request-001"
+                     *     }
+                     */
                     "application/json": components["schemas"]["ErrorDto"];
                 };
             };
@@ -1250,6 +1529,14 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
+                    /**
+                     * @example {
+                     *       "statusCode": 404,
+                     *       "code": "NOT_FOUND",
+                     *       "message": "Robot not found.",
+                     *       "requestId": "dev-request-001"
+                     *     }
+                     */
                     "application/json": components["schemas"]["ErrorDto"];
                 };
             };
@@ -1259,6 +1546,14 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
+                    /**
+                     * @example {
+                     *       "statusCode": 409,
+                     *       "code": "CONFLICT",
+                     *       "message": "This robot changed. Reload and review your changes.",
+                     *       "requestId": "dev-request-001"
+                     *     }
+                     */
                     "application/json": components["schemas"]["ErrorDto"];
                 };
             };
@@ -1268,6 +1563,14 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
+                    /**
+                     * @example {
+                     *       "statusCode": 503,
+                     *       "code": "UNAVAILABLE",
+                     *       "message": "Database unavailable. Check configuration and retry.",
+                     *       "requestId": "dev-request-001"
+                     *     }
+                     */
                     "application/json": components["schemas"]["ErrorDto"];
                 };
             };
@@ -1310,6 +1613,14 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
+                    /**
+                     * @example {
+                     *       "statusCode": 400,
+                     *       "code": "VALIDATION_ERROR",
+                     *       "message": "Check required fields and values.",
+                     *       "requestId": "dev-request-001"
+                     *     }
+                     */
                     "application/json": components["schemas"]["ErrorDto"];
                 };
             };
@@ -1319,6 +1630,14 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
+                    /**
+                     * @example {
+                     *       "statusCode": 401,
+                     *       "code": "UNAUTHORIZED",
+                     *       "message": "A Clerk session token is required.",
+                     *       "requestId": "dev-request-001"
+                     *     }
+                     */
                     "application/json": components["schemas"]["ErrorDto"];
                 };
             };
@@ -1328,6 +1647,14 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
+                    /**
+                     * @example {
+                     *       "statusCode": 403,
+                     *       "code": "FORBIDDEN",
+                     *       "message": "This operation requires administrator permission.",
+                     *       "requestId": "dev-request-001"
+                     *     }
+                     */
                     "application/json": components["schemas"]["ErrorDto"];
                 };
             };
@@ -1337,6 +1664,14 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
+                    /**
+                     * @example {
+                     *       "statusCode": 404,
+                     *       "code": "NOT_FOUND",
+                     *       "message": "Robot not found.",
+                     *       "requestId": "dev-request-001"
+                     *     }
+                     */
                     "application/json": components["schemas"]["ErrorDto"];
                 };
             };
@@ -1346,6 +1681,14 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
+                    /**
+                     * @example {
+                     *       "statusCode": 409,
+                     *       "code": "CONFLICT",
+                     *       "message": "This robot changed. Reload and review your changes.",
+                     *       "requestId": "dev-request-001"
+                     *     }
+                     */
                     "application/json": components["schemas"]["ErrorDto"];
                 };
             };
@@ -1355,6 +1698,14 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
+                    /**
+                     * @example {
+                     *       "statusCode": 422,
+                     *       "code": "UNPROCESSABLE_ENTITY",
+                     *       "message": "Fix all preview errors before importing.",
+                     *       "requestId": "dev-request-001"
+                     *     }
+                     */
                     "application/json": components["schemas"]["ErrorDto"];
                 };
             };
@@ -1364,6 +1715,14 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
+                    /**
+                     * @example {
+                     *       "statusCode": 503,
+                     *       "code": "UNAVAILABLE",
+                     *       "message": "Database unavailable. Check configuration and retry.",
+                     *       "requestId": "dev-request-001"
+                     *     }
+                     */
                     "application/json": components["schemas"]["ErrorDto"];
                 };
             };
@@ -1397,6 +1756,14 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
+                    /**
+                     * @example {
+                     *       "statusCode": 400,
+                     *       "code": "VALIDATION_ERROR",
+                     *       "message": "Check required fields and values.",
+                     *       "requestId": "dev-request-001"
+                     *     }
+                     */
                     "application/json": components["schemas"]["ErrorDto"];
                 };
             };
@@ -1406,6 +1773,14 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
+                    /**
+                     * @example {
+                     *       "statusCode": 401,
+                     *       "code": "UNAUTHORIZED",
+                     *       "message": "A Clerk session token is required.",
+                     *       "requestId": "dev-request-001"
+                     *     }
+                     */
                     "application/json": components["schemas"]["ErrorDto"];
                 };
             };
@@ -1415,6 +1790,14 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
+                    /**
+                     * @example {
+                     *       "statusCode": 403,
+                     *       "code": "FORBIDDEN",
+                     *       "message": "This operation requires administrator permission.",
+                     *       "requestId": "dev-request-001"
+                     *     }
+                     */
                     "application/json": components["schemas"]["ErrorDto"];
                 };
             };
@@ -1424,6 +1807,14 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
+                    /**
+                     * @example {
+                     *       "statusCode": 404,
+                     *       "code": "NOT_FOUND",
+                     *       "message": "Robot not found.",
+                     *       "requestId": "dev-request-001"
+                     *     }
+                     */
                     "application/json": components["schemas"]["ErrorDto"];
                 };
             };
@@ -1433,6 +1824,14 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
+                    /**
+                     * @example {
+                     *       "statusCode": 409,
+                     *       "code": "CONFLICT",
+                     *       "message": "This robot changed. Reload and review your changes.",
+                     *       "requestId": "dev-request-001"
+                     *     }
+                     */
                     "application/json": components["schemas"]["ErrorDto"];
                 };
             };
@@ -1442,6 +1841,14 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
+                    /**
+                     * @example {
+                     *       "statusCode": 503,
+                     *       "code": "UNAVAILABLE",
+                     *       "message": "Database unavailable. Check configuration and retry.",
+                     *       "requestId": "dev-request-001"
+                     *     }
+                     */
                     "application/json": components["schemas"]["ErrorDto"];
                 };
             };
@@ -1461,6 +1868,17 @@ export interface operations {
         };
         requestBody: {
             content: {
+                /**
+                 * @example {
+                 *       "name": "EXA Arm A25",
+                 *       "serial": "EX-ARM-025",
+                 *       "modelId": "20000000-0000-4000-8000-000000000001",
+                 *       "ownerId": "30000000-0000-4000-8000-000000000001",
+                 *       "siteId": {},
+                 *       "tags": [],
+                 *       "version": 1
+                 *     }
+                 */
                 "application/json": components["schemas"]["EditRobotDto"];
             };
         };
@@ -1479,6 +1897,14 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
+                    /**
+                     * @example {
+                     *       "statusCode": 400,
+                     *       "code": "VALIDATION_ERROR",
+                     *       "message": "Check required fields and values.",
+                     *       "requestId": "dev-request-001"
+                     *     }
+                     */
                     "application/json": components["schemas"]["ErrorDto"];
                 };
             };
@@ -1488,6 +1914,14 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
+                    /**
+                     * @example {
+                     *       "statusCode": 401,
+                     *       "code": "UNAUTHORIZED",
+                     *       "message": "A Clerk session token is required.",
+                     *       "requestId": "dev-request-001"
+                     *     }
+                     */
                     "application/json": components["schemas"]["ErrorDto"];
                 };
             };
@@ -1497,6 +1931,14 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
+                    /**
+                     * @example {
+                     *       "statusCode": 403,
+                     *       "code": "FORBIDDEN",
+                     *       "message": "This operation requires administrator permission.",
+                     *       "requestId": "dev-request-001"
+                     *     }
+                     */
                     "application/json": components["schemas"]["ErrorDto"];
                 };
             };
@@ -1506,6 +1948,14 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
+                    /**
+                     * @example {
+                     *       "statusCode": 404,
+                     *       "code": "NOT_FOUND",
+                     *       "message": "Robot not found.",
+                     *       "requestId": "dev-request-001"
+                     *     }
+                     */
                     "application/json": components["schemas"]["ErrorDto"];
                 };
             };
@@ -1515,6 +1965,14 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
+                    /**
+                     * @example {
+                     *       "statusCode": 409,
+                     *       "code": "CONFLICT",
+                     *       "message": "This robot changed. Reload and review your changes.",
+                     *       "requestId": "dev-request-001"
+                     *     }
+                     */
                     "application/json": components["schemas"]["ErrorDto"];
                 };
             };
@@ -1524,6 +1982,14 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
+                    /**
+                     * @example {
+                     *       "statusCode": 503,
+                     *       "code": "UNAVAILABLE",
+                     *       "message": "Database unavailable. Check configuration and retry.",
+                     *       "requestId": "dev-request-001"
+                     *     }
+                     */
                     "application/json": components["schemas"]["ErrorDto"];
                 };
             };
@@ -1545,6 +2011,12 @@ export interface operations {
         };
         requestBody: {
             content: {
+                /**
+                 * @example {
+                 *       "version": 1,
+                 *       "reason": "DEMO review requested"
+                 *     }
+                 */
                 "application/json": components["schemas"]["ReasonDto"];
             };
         };
@@ -1563,6 +2035,14 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
+                    /**
+                     * @example {
+                     *       "statusCode": 400,
+                     *       "code": "VALIDATION_ERROR",
+                     *       "message": "Check required fields and values.",
+                     *       "requestId": "dev-request-001"
+                     *     }
+                     */
                     "application/json": components["schemas"]["ErrorDto"];
                 };
             };
@@ -1572,6 +2052,14 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
+                    /**
+                     * @example {
+                     *       "statusCode": 401,
+                     *       "code": "UNAUTHORIZED",
+                     *       "message": "A Clerk session token is required.",
+                     *       "requestId": "dev-request-001"
+                     *     }
+                     */
                     "application/json": components["schemas"]["ErrorDto"];
                 };
             };
@@ -1581,6 +2069,14 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
+                    /**
+                     * @example {
+                     *       "statusCode": 403,
+                     *       "code": "FORBIDDEN",
+                     *       "message": "This operation requires administrator permission.",
+                     *       "requestId": "dev-request-001"
+                     *     }
+                     */
                     "application/json": components["schemas"]["ErrorDto"];
                 };
             };
@@ -1590,6 +2086,14 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
+                    /**
+                     * @example {
+                     *       "statusCode": 404,
+                     *       "code": "NOT_FOUND",
+                     *       "message": "Robot not found.",
+                     *       "requestId": "dev-request-001"
+                     *     }
+                     */
                     "application/json": components["schemas"]["ErrorDto"];
                 };
             };
@@ -1599,6 +2103,14 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
+                    /**
+                     * @example {
+                     *       "statusCode": 409,
+                     *       "code": "CONFLICT",
+                     *       "message": "This robot changed. Reload and review your changes.",
+                     *       "requestId": "dev-request-001"
+                     *     }
+                     */
                     "application/json": components["schemas"]["ErrorDto"];
                 };
             };
@@ -1608,6 +2120,14 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
+                    /**
+                     * @example {
+                     *       "statusCode": 503,
+                     *       "code": "UNAVAILABLE",
+                     *       "message": "Database unavailable. Check configuration and retry.",
+                     *       "requestId": "dev-request-001"
+                     *     }
+                     */
                     "application/json": components["schemas"]["ErrorDto"];
                 };
             };
@@ -1647,6 +2167,14 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
+                    /**
+                     * @example {
+                     *       "statusCode": 400,
+                     *       "code": "VALIDATION_ERROR",
+                     *       "message": "Check required fields and values.",
+                     *       "requestId": "dev-request-001"
+                     *     }
+                     */
                     "application/json": components["schemas"]["ErrorDto"];
                 };
             };
@@ -1656,6 +2184,14 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
+                    /**
+                     * @example {
+                     *       "statusCode": 401,
+                     *       "code": "UNAUTHORIZED",
+                     *       "message": "A Clerk session token is required.",
+                     *       "requestId": "dev-request-001"
+                     *     }
+                     */
                     "application/json": components["schemas"]["ErrorDto"];
                 };
             };
@@ -1665,6 +2201,14 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
+                    /**
+                     * @example {
+                     *       "statusCode": 403,
+                     *       "code": "FORBIDDEN",
+                     *       "message": "This operation requires administrator permission.",
+                     *       "requestId": "dev-request-001"
+                     *     }
+                     */
                     "application/json": components["schemas"]["ErrorDto"];
                 };
             };
@@ -1674,6 +2218,14 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
+                    /**
+                     * @example {
+                     *       "statusCode": 404,
+                     *       "code": "NOT_FOUND",
+                     *       "message": "Robot not found.",
+                     *       "requestId": "dev-request-001"
+                     *     }
+                     */
                     "application/json": components["schemas"]["ErrorDto"];
                 };
             };
@@ -1683,6 +2235,14 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
+                    /**
+                     * @example {
+                     *       "statusCode": 409,
+                     *       "code": "CONFLICT",
+                     *       "message": "This robot changed. Reload and review your changes.",
+                     *       "requestId": "dev-request-001"
+                     *     }
+                     */
                     "application/json": components["schemas"]["ErrorDto"];
                 };
             };
@@ -1692,6 +2252,14 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
+                    /**
+                     * @example {
+                     *       "statusCode": 503,
+                     *       "code": "UNAVAILABLE",
+                     *       "message": "Database unavailable. Check configuration and retry.",
+                     *       "requestId": "dev-request-001"
+                     *     }
+                     */
                     "application/json": components["schemas"]["ErrorDto"];
                 };
             };
@@ -1731,6 +2299,14 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
+                    /**
+                     * @example {
+                     *       "statusCode": 400,
+                     *       "code": "VALIDATION_ERROR",
+                     *       "message": "Check required fields and values.",
+                     *       "requestId": "dev-request-001"
+                     *     }
+                     */
                     "application/json": components["schemas"]["ErrorDto"];
                 };
             };
@@ -1740,6 +2316,14 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
+                    /**
+                     * @example {
+                     *       "statusCode": 401,
+                     *       "code": "UNAUTHORIZED",
+                     *       "message": "A Clerk session token is required.",
+                     *       "requestId": "dev-request-001"
+                     *     }
+                     */
                     "application/json": components["schemas"]["ErrorDto"];
                 };
             };
@@ -1749,6 +2333,14 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
+                    /**
+                     * @example {
+                     *       "statusCode": 403,
+                     *       "code": "FORBIDDEN",
+                     *       "message": "This operation requires administrator permission.",
+                     *       "requestId": "dev-request-001"
+                     *     }
+                     */
                     "application/json": components["schemas"]["ErrorDto"];
                 };
             };
@@ -1758,6 +2350,14 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
+                    /**
+                     * @example {
+                     *       "statusCode": 404,
+                     *       "code": "NOT_FOUND",
+                     *       "message": "Robot not found.",
+                     *       "requestId": "dev-request-001"
+                     *     }
+                     */
                     "application/json": components["schemas"]["ErrorDto"];
                 };
             };
@@ -1767,6 +2367,14 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
+                    /**
+                     * @example {
+                     *       "statusCode": 409,
+                     *       "code": "CONFLICT",
+                     *       "message": "This robot changed. Reload and review your changes.",
+                     *       "requestId": "dev-request-001"
+                     *     }
+                     */
                     "application/json": components["schemas"]["ErrorDto"];
                 };
             };
@@ -1776,6 +2384,14 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
+                    /**
+                     * @example {
+                     *       "statusCode": 503,
+                     *       "code": "UNAVAILABLE",
+                     *       "message": "Database unavailable. Check configuration and retry.",
+                     *       "requestId": "dev-request-001"
+                     *     }
+                     */
                     "application/json": components["schemas"]["ErrorDto"];
                 };
             };
@@ -1815,6 +2431,14 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
+                    /**
+                     * @example {
+                     *       "statusCode": 400,
+                     *       "code": "VALIDATION_ERROR",
+                     *       "message": "Check required fields and values.",
+                     *       "requestId": "dev-request-001"
+                     *     }
+                     */
                     "application/json": components["schemas"]["ErrorDto"];
                 };
             };
@@ -1824,6 +2448,14 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
+                    /**
+                     * @example {
+                     *       "statusCode": 401,
+                     *       "code": "UNAUTHORIZED",
+                     *       "message": "A Clerk session token is required.",
+                     *       "requestId": "dev-request-001"
+                     *     }
+                     */
                     "application/json": components["schemas"]["ErrorDto"];
                 };
             };
@@ -1833,6 +2465,14 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
+                    /**
+                     * @example {
+                     *       "statusCode": 403,
+                     *       "code": "FORBIDDEN",
+                     *       "message": "This operation requires administrator permission.",
+                     *       "requestId": "dev-request-001"
+                     *     }
+                     */
                     "application/json": components["schemas"]["ErrorDto"];
                 };
             };
@@ -1842,6 +2482,14 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
+                    /**
+                     * @example {
+                     *       "statusCode": 404,
+                     *       "code": "NOT_FOUND",
+                     *       "message": "Robot not found.",
+                     *       "requestId": "dev-request-001"
+                     *     }
+                     */
                     "application/json": components["schemas"]["ErrorDto"];
                 };
             };
@@ -1851,6 +2499,14 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
+                    /**
+                     * @example {
+                     *       "statusCode": 409,
+                     *       "code": "CONFLICT",
+                     *       "message": "This robot changed. Reload and review your changes.",
+                     *       "requestId": "dev-request-001"
+                     *     }
+                     */
                     "application/json": components["schemas"]["ErrorDto"];
                 };
             };
@@ -1860,6 +2516,14 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
+                    /**
+                     * @example {
+                     *       "statusCode": 503,
+                     *       "code": "UNAVAILABLE",
+                     *       "message": "Database unavailable. Check configuration and retry.",
+                     *       "requestId": "dev-request-001"
+                     *     }
+                     */
                     "application/json": components["schemas"]["ErrorDto"];
                 };
             };
@@ -1899,6 +2563,14 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
+                    /**
+                     * @example {
+                     *       "statusCode": 400,
+                     *       "code": "VALIDATION_ERROR",
+                     *       "message": "Check required fields and values.",
+                     *       "requestId": "dev-request-001"
+                     *     }
+                     */
                     "application/json": components["schemas"]["ErrorDto"];
                 };
             };
@@ -1908,6 +2580,14 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
+                    /**
+                     * @example {
+                     *       "statusCode": 401,
+                     *       "code": "UNAUTHORIZED",
+                     *       "message": "A Clerk session token is required.",
+                     *       "requestId": "dev-request-001"
+                     *     }
+                     */
                     "application/json": components["schemas"]["ErrorDto"];
                 };
             };
@@ -1917,6 +2597,14 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
+                    /**
+                     * @example {
+                     *       "statusCode": 403,
+                     *       "code": "FORBIDDEN",
+                     *       "message": "This operation requires administrator permission.",
+                     *       "requestId": "dev-request-001"
+                     *     }
+                     */
                     "application/json": components["schemas"]["ErrorDto"];
                 };
             };
@@ -1926,6 +2614,14 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
+                    /**
+                     * @example {
+                     *       "statusCode": 404,
+                     *       "code": "NOT_FOUND",
+                     *       "message": "Robot not found.",
+                     *       "requestId": "dev-request-001"
+                     *     }
+                     */
                     "application/json": components["schemas"]["ErrorDto"];
                 };
             };
@@ -1935,6 +2631,14 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
+                    /**
+                     * @example {
+                     *       "statusCode": 409,
+                     *       "code": "CONFLICT",
+                     *       "message": "This robot changed. Reload and review your changes.",
+                     *       "requestId": "dev-request-001"
+                     *     }
+                     */
                     "application/json": components["schemas"]["ErrorDto"];
                 };
             };
@@ -1944,6 +2648,14 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
+                    /**
+                     * @example {
+                     *       "statusCode": 503,
+                     *       "code": "UNAVAILABLE",
+                     *       "message": "Database unavailable. Check configuration and retry.",
+                     *       "requestId": "dev-request-001"
+                     *     }
+                     */
                     "application/json": components["schemas"]["ErrorDto"];
                 };
             };
@@ -1961,6 +2673,12 @@ export interface operations {
         };
         requestBody: {
             content: {
+                /**
+                 * @example {
+                 *       "name": "Assembly",
+                 *       "description": {}
+                 *     }
+                 */
                 "application/json": components["schemas"]["GroupDto"];
             };
         };
@@ -1979,6 +2697,14 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
+                    /**
+                     * @example {
+                     *       "statusCode": 400,
+                     *       "code": "VALIDATION_ERROR",
+                     *       "message": "Check required fields and values.",
+                     *       "requestId": "dev-request-001"
+                     *     }
+                     */
                     "application/json": components["schemas"]["ErrorDto"];
                 };
             };
@@ -1988,6 +2714,14 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
+                    /**
+                     * @example {
+                     *       "statusCode": 401,
+                     *       "code": "UNAUTHORIZED",
+                     *       "message": "A Clerk session token is required.",
+                     *       "requestId": "dev-request-001"
+                     *     }
+                     */
                     "application/json": components["schemas"]["ErrorDto"];
                 };
             };
@@ -1997,6 +2731,14 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
+                    /**
+                     * @example {
+                     *       "statusCode": 403,
+                     *       "code": "FORBIDDEN",
+                     *       "message": "This operation requires administrator permission.",
+                     *       "requestId": "dev-request-001"
+                     *     }
+                     */
                     "application/json": components["schemas"]["ErrorDto"];
                 };
             };
@@ -2006,6 +2748,14 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
+                    /**
+                     * @example {
+                     *       "statusCode": 404,
+                     *       "code": "NOT_FOUND",
+                     *       "message": "Robot not found.",
+                     *       "requestId": "dev-request-001"
+                     *     }
+                     */
                     "application/json": components["schemas"]["ErrorDto"];
                 };
             };
@@ -2015,6 +2765,14 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
+                    /**
+                     * @example {
+                     *       "statusCode": 409,
+                     *       "code": "CONFLICT",
+                     *       "message": "This robot changed. Reload and review your changes.",
+                     *       "requestId": "dev-request-001"
+                     *     }
+                     */
                     "application/json": components["schemas"]["ErrorDto"];
                 };
             };
@@ -2024,6 +2782,14 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
+                    /**
+                     * @example {
+                     *       "statusCode": 503,
+                     *       "code": "UNAVAILABLE",
+                     *       "message": "Database unavailable. Check configuration and retry.",
+                     *       "requestId": "dev-request-001"
+                     *     }
+                     */
                     "application/json": components["schemas"]["ErrorDto"];
                 };
             };
@@ -2043,6 +2809,11 @@ export interface operations {
         };
         requestBody: {
             content: {
+                /**
+                 * @example {
+                 *       "version": 1
+                 *     }
+                 */
                 "application/json": components["schemas"]["VersionDto"];
             };
         };
@@ -2060,6 +2831,14 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
+                    /**
+                     * @example {
+                     *       "statusCode": 400,
+                     *       "code": "VALIDATION_ERROR",
+                     *       "message": "Check required fields and values.",
+                     *       "requestId": "dev-request-001"
+                     *     }
+                     */
                     "application/json": components["schemas"]["ErrorDto"];
                 };
             };
@@ -2069,6 +2848,14 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
+                    /**
+                     * @example {
+                     *       "statusCode": 401,
+                     *       "code": "UNAUTHORIZED",
+                     *       "message": "A Clerk session token is required.",
+                     *       "requestId": "dev-request-001"
+                     *     }
+                     */
                     "application/json": components["schemas"]["ErrorDto"];
                 };
             };
@@ -2078,6 +2865,14 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
+                    /**
+                     * @example {
+                     *       "statusCode": 403,
+                     *       "code": "FORBIDDEN",
+                     *       "message": "This operation requires administrator permission.",
+                     *       "requestId": "dev-request-001"
+                     *     }
+                     */
                     "application/json": components["schemas"]["ErrorDto"];
                 };
             };
@@ -2087,6 +2882,14 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
+                    /**
+                     * @example {
+                     *       "statusCode": 404,
+                     *       "code": "NOT_FOUND",
+                     *       "message": "Robot not found.",
+                     *       "requestId": "dev-request-001"
+                     *     }
+                     */
                     "application/json": components["schemas"]["ErrorDto"];
                 };
             };
@@ -2096,6 +2899,14 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
+                    /**
+                     * @example {
+                     *       "statusCode": 409,
+                     *       "code": "CONFLICT",
+                     *       "message": "This robot changed. Reload and review your changes.",
+                     *       "requestId": "dev-request-001"
+                     *     }
+                     */
                     "application/json": components["schemas"]["ErrorDto"];
                 };
             };
@@ -2105,6 +2916,14 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
+                    /**
+                     * @example {
+                     *       "statusCode": 503,
+                     *       "code": "UNAVAILABLE",
+                     *       "message": "Database unavailable. Check configuration and retry.",
+                     *       "requestId": "dev-request-001"
+                     *     }
+                     */
                     "application/json": components["schemas"]["ErrorDto"];
                 };
             };
@@ -2124,6 +2943,13 @@ export interface operations {
         };
         requestBody: {
             content: {
+                /**
+                 * @example {
+                 *       "name": "Assembly",
+                 *       "description": {},
+                 *       "version": 1
+                 *     }
+                 */
                 "application/json": components["schemas"]["EditGroupDto"];
             };
         };
@@ -2142,6 +2968,14 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
+                    /**
+                     * @example {
+                     *       "statusCode": 400,
+                     *       "code": "VALIDATION_ERROR",
+                     *       "message": "Check required fields and values.",
+                     *       "requestId": "dev-request-001"
+                     *     }
+                     */
                     "application/json": components["schemas"]["ErrorDto"];
                 };
             };
@@ -2151,6 +2985,14 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
+                    /**
+                     * @example {
+                     *       "statusCode": 401,
+                     *       "code": "UNAUTHORIZED",
+                     *       "message": "A Clerk session token is required.",
+                     *       "requestId": "dev-request-001"
+                     *     }
+                     */
                     "application/json": components["schemas"]["ErrorDto"];
                 };
             };
@@ -2160,6 +3002,14 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
+                    /**
+                     * @example {
+                     *       "statusCode": 403,
+                     *       "code": "FORBIDDEN",
+                     *       "message": "This operation requires administrator permission.",
+                     *       "requestId": "dev-request-001"
+                     *     }
+                     */
                     "application/json": components["schemas"]["ErrorDto"];
                 };
             };
@@ -2169,6 +3019,14 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
+                    /**
+                     * @example {
+                     *       "statusCode": 404,
+                     *       "code": "NOT_FOUND",
+                     *       "message": "Robot not found.",
+                     *       "requestId": "dev-request-001"
+                     *     }
+                     */
                     "application/json": components["schemas"]["ErrorDto"];
                 };
             };
@@ -2178,6 +3036,14 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
+                    /**
+                     * @example {
+                     *       "statusCode": 409,
+                     *       "code": "CONFLICT",
+                     *       "message": "This robot changed. Reload and review your changes.",
+                     *       "requestId": "dev-request-001"
+                     *     }
+                     */
                     "application/json": components["schemas"]["ErrorDto"];
                 };
             };
@@ -2187,6 +3053,14 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
+                    /**
+                     * @example {
+                     *       "statusCode": 503,
+                     *       "code": "UNAVAILABLE",
+                     *       "message": "Database unavailable. Check configuration and retry.",
+                     *       "requestId": "dev-request-001"
+                     *     }
+                     */
                     "application/json": components["schemas"]["ErrorDto"];
                 };
             };
@@ -2206,6 +3080,14 @@ export interface operations {
         };
         requestBody: {
             content: {
+                /**
+                 * @example {
+                 *       "version": 1,
+                 *       "groupIds": [
+                 *         "50000000-0000-4000-8000-000000000001"
+                 *       ]
+                 *     }
+                 */
                 "application/json": components["schemas"]["AssignGroupsDto"];
             };
         };
@@ -2224,6 +3106,14 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
+                    /**
+                     * @example {
+                     *       "statusCode": 400,
+                     *       "code": "VALIDATION_ERROR",
+                     *       "message": "Check required fields and values.",
+                     *       "requestId": "dev-request-001"
+                     *     }
+                     */
                     "application/json": components["schemas"]["ErrorDto"];
                 };
             };
@@ -2233,6 +3123,14 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
+                    /**
+                     * @example {
+                     *       "statusCode": 401,
+                     *       "code": "UNAUTHORIZED",
+                     *       "message": "A Clerk session token is required.",
+                     *       "requestId": "dev-request-001"
+                     *     }
+                     */
                     "application/json": components["schemas"]["ErrorDto"];
                 };
             };
@@ -2242,6 +3140,14 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
+                    /**
+                     * @example {
+                     *       "statusCode": 403,
+                     *       "code": "FORBIDDEN",
+                     *       "message": "This operation requires administrator permission.",
+                     *       "requestId": "dev-request-001"
+                     *     }
+                     */
                     "application/json": components["schemas"]["ErrorDto"];
                 };
             };
@@ -2251,6 +3157,14 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
+                    /**
+                     * @example {
+                     *       "statusCode": 404,
+                     *       "code": "NOT_FOUND",
+                     *       "message": "Robot not found.",
+                     *       "requestId": "dev-request-001"
+                     *     }
+                     */
                     "application/json": components["schemas"]["ErrorDto"];
                 };
             };
@@ -2260,6 +3174,14 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
+                    /**
+                     * @example {
+                     *       "statusCode": 409,
+                     *       "code": "CONFLICT",
+                     *       "message": "This robot changed. Reload and review your changes.",
+                     *       "requestId": "dev-request-001"
+                     *     }
+                     */
                     "application/json": components["schemas"]["ErrorDto"];
                 };
             };
@@ -2269,6 +3191,14 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
+                    /**
+                     * @example {
+                     *       "statusCode": 503,
+                     *       "code": "UNAVAILABLE",
+                     *       "message": "Database unavailable. Check configuration and retry.",
+                     *       "requestId": "dev-request-001"
+                     *     }
+                     */
                     "application/json": components["schemas"]["ErrorDto"];
                 };
             };
@@ -2309,6 +3239,14 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
+                    /**
+                     * @example {
+                     *       "statusCode": 400,
+                     *       "code": "VALIDATION_ERROR",
+                     *       "message": "Check required fields and values.",
+                     *       "requestId": "dev-request-001"
+                     *     }
+                     */
                     "application/json": components["schemas"]["ErrorDto"];
                 };
             };
@@ -2318,6 +3256,14 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
+                    /**
+                     * @example {
+                     *       "statusCode": 401,
+                     *       "code": "UNAUTHORIZED",
+                     *       "message": "A Clerk session token is required.",
+                     *       "requestId": "dev-request-001"
+                     *     }
+                     */
                     "application/json": components["schemas"]["ErrorDto"];
                 };
             };
@@ -2327,6 +3273,14 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
+                    /**
+                     * @example {
+                     *       "statusCode": 403,
+                     *       "code": "FORBIDDEN",
+                     *       "message": "This operation requires administrator permission.",
+                     *       "requestId": "dev-request-001"
+                     *     }
+                     */
                     "application/json": components["schemas"]["ErrorDto"];
                 };
             };
@@ -2336,6 +3290,14 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
+                    /**
+                     * @example {
+                     *       "statusCode": 404,
+                     *       "code": "NOT_FOUND",
+                     *       "message": "Robot not found.",
+                     *       "requestId": "dev-request-001"
+                     *     }
+                     */
                     "application/json": components["schemas"]["ErrorDto"];
                 };
             };
@@ -2345,6 +3307,14 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
+                    /**
+                     * @example {
+                     *       "statusCode": 409,
+                     *       "code": "CONFLICT",
+                     *       "message": "This robot changed. Reload and review your changes.",
+                     *       "requestId": "dev-request-001"
+                     *     }
+                     */
                     "application/json": components["schemas"]["ErrorDto"];
                 };
             };
@@ -2354,6 +3324,14 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
+                    /**
+                     * @example {
+                     *       "statusCode": 503,
+                     *       "code": "UNAVAILABLE",
+                     *       "message": "Database unavailable. Check configuration and retry.",
+                     *       "requestId": "dev-request-001"
+                     *     }
+                     */
                     "application/json": components["schemas"]["ErrorDto"];
                 };
             };
@@ -2375,6 +3353,11 @@ export interface operations {
         };
         requestBody: {
             content: {
+                /**
+                 * @example {
+                 *       "version": 1
+                 *     }
+                 */
                 "application/json": components["schemas"]["VersionDto"];
             };
         };
@@ -2384,7 +3367,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["RobotDto"];
+                    "application/json": components["schemas"]["RequestDto"];
                 };
             };
             /** @description Invalid fields or references. */
@@ -2393,6 +3376,14 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
+                    /**
+                     * @example {
+                     *       "statusCode": 400,
+                     *       "code": "VALIDATION_ERROR",
+                     *       "message": "Check required fields and values.",
+                     *       "requestId": "dev-request-001"
+                     *     }
+                     */
                     "application/json": components["schemas"]["ErrorDto"];
                 };
             };
@@ -2402,6 +3393,14 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
+                    /**
+                     * @example {
+                     *       "statusCode": 401,
+                     *       "code": "UNAUTHORIZED",
+                     *       "message": "A Clerk session token is required.",
+                     *       "requestId": "dev-request-001"
+                     *     }
+                     */
                     "application/json": components["schemas"]["ErrorDto"];
                 };
             };
@@ -2411,6 +3410,14 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
+                    /**
+                     * @example {
+                     *       "statusCode": 403,
+                     *       "code": "FORBIDDEN",
+                     *       "message": "This operation requires administrator permission.",
+                     *       "requestId": "dev-request-001"
+                     *     }
+                     */
                     "application/json": components["schemas"]["ErrorDto"];
                 };
             };
@@ -2420,6 +3427,14 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
+                    /**
+                     * @example {
+                     *       "statusCode": 404,
+                     *       "code": "NOT_FOUND",
+                     *       "message": "Robot not found.",
+                     *       "requestId": "dev-request-001"
+                     *     }
+                     */
                     "application/json": components["schemas"]["ErrorDto"];
                 };
             };
@@ -2429,6 +3444,14 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
+                    /**
+                     * @example {
+                     *       "statusCode": 409,
+                     *       "code": "CONFLICT",
+                     *       "message": "This robot changed. Reload and review your changes.",
+                     *       "requestId": "dev-request-001"
+                     *     }
+                     */
                     "application/json": components["schemas"]["ErrorDto"];
                 };
             };
@@ -2438,6 +3461,14 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
+                    /**
+                     * @example {
+                     *       "statusCode": 503,
+                     *       "code": "UNAVAILABLE",
+                     *       "message": "Database unavailable. Check configuration and retry.",
+                     *       "requestId": "dev-request-001"
+                     *     }
+                     */
                     "application/json": components["schemas"]["ErrorDto"];
                 };
             };
@@ -2459,6 +3490,11 @@ export interface operations {
         };
         requestBody: {
             content: {
+                /**
+                 * @example {
+                 *       "version": 1
+                 *     }
+                 */
                 "application/json": components["schemas"]["VersionDto"];
             };
         };
@@ -2468,7 +3504,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["RobotDto"];
+                    "application/json": components["schemas"]["RequestDto"];
                 };
             };
             /** @description Invalid fields or references. */
@@ -2477,6 +3513,14 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
+                    /**
+                     * @example {
+                     *       "statusCode": 400,
+                     *       "code": "VALIDATION_ERROR",
+                     *       "message": "Check required fields and values.",
+                     *       "requestId": "dev-request-001"
+                     *     }
+                     */
                     "application/json": components["schemas"]["ErrorDto"];
                 };
             };
@@ -2486,6 +3530,14 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
+                    /**
+                     * @example {
+                     *       "statusCode": 401,
+                     *       "code": "UNAUTHORIZED",
+                     *       "message": "A Clerk session token is required.",
+                     *       "requestId": "dev-request-001"
+                     *     }
+                     */
                     "application/json": components["schemas"]["ErrorDto"];
                 };
             };
@@ -2495,6 +3547,14 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
+                    /**
+                     * @example {
+                     *       "statusCode": 403,
+                     *       "code": "FORBIDDEN",
+                     *       "message": "This operation requires administrator permission.",
+                     *       "requestId": "dev-request-001"
+                     *     }
+                     */
                     "application/json": components["schemas"]["ErrorDto"];
                 };
             };
@@ -2504,6 +3564,14 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
+                    /**
+                     * @example {
+                     *       "statusCode": 404,
+                     *       "code": "NOT_FOUND",
+                     *       "message": "Robot not found.",
+                     *       "requestId": "dev-request-001"
+                     *     }
+                     */
                     "application/json": components["schemas"]["ErrorDto"];
                 };
             };
@@ -2513,6 +3581,14 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
+                    /**
+                     * @example {
+                     *       "statusCode": 409,
+                     *       "code": "CONFLICT",
+                     *       "message": "This robot changed. Reload and review your changes.",
+                     *       "requestId": "dev-request-001"
+                     *     }
+                     */
                     "application/json": components["schemas"]["ErrorDto"];
                 };
             };
@@ -2522,6 +3598,14 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
+                    /**
+                     * @example {
+                     *       "statusCode": 503,
+                     *       "code": "UNAVAILABLE",
+                     *       "message": "Database unavailable. Check configuration and retry.",
+                     *       "requestId": "dev-request-001"
+                     *     }
+                     */
                     "application/json": components["schemas"]["ErrorDto"];
                 };
             };
@@ -2543,6 +3627,12 @@ export interface operations {
         };
         requestBody: {
             content: {
+                /**
+                 * @example {
+                 *       "version": 1,
+                 *       "reason": "DEMO review requested"
+                 *     }
+                 */
                 "application/json": components["schemas"]["ReasonDto"];
             };
         };
@@ -2552,7 +3642,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["RobotDto"];
+                    "application/json": components["schemas"]["RequestDto"];
                 };
             };
             /** @description Invalid fields or references. */
@@ -2561,6 +3651,14 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
+                    /**
+                     * @example {
+                     *       "statusCode": 400,
+                     *       "code": "VALIDATION_ERROR",
+                     *       "message": "Check required fields and values.",
+                     *       "requestId": "dev-request-001"
+                     *     }
+                     */
                     "application/json": components["schemas"]["ErrorDto"];
                 };
             };
@@ -2570,6 +3668,14 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
+                    /**
+                     * @example {
+                     *       "statusCode": 401,
+                     *       "code": "UNAUTHORIZED",
+                     *       "message": "A Clerk session token is required.",
+                     *       "requestId": "dev-request-001"
+                     *     }
+                     */
                     "application/json": components["schemas"]["ErrorDto"];
                 };
             };
@@ -2579,6 +3685,14 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
+                    /**
+                     * @example {
+                     *       "statusCode": 403,
+                     *       "code": "FORBIDDEN",
+                     *       "message": "This operation requires administrator permission.",
+                     *       "requestId": "dev-request-001"
+                     *     }
+                     */
                     "application/json": components["schemas"]["ErrorDto"];
                 };
             };
@@ -2588,6 +3702,14 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
+                    /**
+                     * @example {
+                     *       "statusCode": 404,
+                     *       "code": "NOT_FOUND",
+                     *       "message": "Robot not found.",
+                     *       "requestId": "dev-request-001"
+                     *     }
+                     */
                     "application/json": components["schemas"]["ErrorDto"];
                 };
             };
@@ -2597,6 +3719,14 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
+                    /**
+                     * @example {
+                     *       "statusCode": 409,
+                     *       "code": "CONFLICT",
+                     *       "message": "This robot changed. Reload and review your changes.",
+                     *       "requestId": "dev-request-001"
+                     *     }
+                     */
                     "application/json": components["schemas"]["ErrorDto"];
                 };
             };
@@ -2606,6 +3736,14 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
+                    /**
+                     * @example {
+                     *       "statusCode": 503,
+                     *       "code": "UNAVAILABLE",
+                     *       "message": "Database unavailable. Check configuration and retry.",
+                     *       "requestId": "dev-request-001"
+                     *     }
+                     */
                     "application/json": components["schemas"]["ErrorDto"];
                 };
             };
@@ -2625,6 +3763,12 @@ export interface operations {
         };
         requestBody: {
             content: {
+                /**
+                 * @example {
+                 *       "version": 1,
+                 *       "evidenceReference": "DEMO-inspection-001"
+                 *     }
+                 */
                 "application/json": components["schemas"]["VerifyDto"];
             };
         };
@@ -2643,6 +3787,14 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
+                    /**
+                     * @example {
+                     *       "statusCode": 400,
+                     *       "code": "VALIDATION_ERROR",
+                     *       "message": "Check required fields and values.",
+                     *       "requestId": "dev-request-001"
+                     *     }
+                     */
                     "application/json": components["schemas"]["ErrorDto"];
                 };
             };
@@ -2652,6 +3804,14 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
+                    /**
+                     * @example {
+                     *       "statusCode": 401,
+                     *       "code": "UNAUTHORIZED",
+                     *       "message": "A Clerk session token is required.",
+                     *       "requestId": "dev-request-001"
+                     *     }
+                     */
                     "application/json": components["schemas"]["ErrorDto"];
                 };
             };
@@ -2661,6 +3821,14 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
+                    /**
+                     * @example {
+                     *       "statusCode": 403,
+                     *       "code": "FORBIDDEN",
+                     *       "message": "This operation requires administrator permission.",
+                     *       "requestId": "dev-request-001"
+                     *     }
+                     */
                     "application/json": components["schemas"]["ErrorDto"];
                 };
             };
@@ -2670,6 +3838,14 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
+                    /**
+                     * @example {
+                     *       "statusCode": 404,
+                     *       "code": "NOT_FOUND",
+                     *       "message": "Robot not found.",
+                     *       "requestId": "dev-request-001"
+                     *     }
+                     */
                     "application/json": components["schemas"]["ErrorDto"];
                 };
             };
@@ -2679,6 +3855,14 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
+                    /**
+                     * @example {
+                     *       "statusCode": 409,
+                     *       "code": "CONFLICT",
+                     *       "message": "This robot changed. Reload and review your changes.",
+                     *       "requestId": "dev-request-001"
+                     *     }
+                     */
                     "application/json": components["schemas"]["ErrorDto"];
                 };
             };
@@ -2688,6 +3872,14 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
+                    /**
+                     * @example {
+                     *       "statusCode": 503,
+                     *       "code": "UNAVAILABLE",
+                     *       "message": "Database unavailable. Check configuration and retry.",
+                     *       "requestId": "dev-request-001"
+                     *     }
+                     */
                     "application/json": components["schemas"]["ErrorDto"];
                 };
             };
@@ -2724,6 +3916,14 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
+                    /**
+                     * @example {
+                     *       "statusCode": 400,
+                     *       "code": "VALIDATION_ERROR",
+                     *       "message": "Check required fields and values.",
+                     *       "requestId": "dev-request-001"
+                     *     }
+                     */
                     "application/json": components["schemas"]["ErrorDto"];
                 };
             };
@@ -2733,6 +3933,14 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
+                    /**
+                     * @example {
+                     *       "statusCode": 401,
+                     *       "code": "UNAUTHORIZED",
+                     *       "message": "A Clerk session token is required.",
+                     *       "requestId": "dev-request-001"
+                     *     }
+                     */
                     "application/json": components["schemas"]["ErrorDto"];
                 };
             };
@@ -2742,6 +3950,14 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
+                    /**
+                     * @example {
+                     *       "statusCode": 403,
+                     *       "code": "FORBIDDEN",
+                     *       "message": "This operation requires administrator permission.",
+                     *       "requestId": "dev-request-001"
+                     *     }
+                     */
                     "application/json": components["schemas"]["ErrorDto"];
                 };
             };
@@ -2751,6 +3967,14 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
+                    /**
+                     * @example {
+                     *       "statusCode": 404,
+                     *       "code": "NOT_FOUND",
+                     *       "message": "Robot not found.",
+                     *       "requestId": "dev-request-001"
+                     *     }
+                     */
                     "application/json": components["schemas"]["ErrorDto"];
                 };
             };
@@ -2760,6 +3984,14 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
+                    /**
+                     * @example {
+                     *       "statusCode": 409,
+                     *       "code": "CONFLICT",
+                     *       "message": "This robot changed. Reload and review your changes.",
+                     *       "requestId": "dev-request-001"
+                     *     }
+                     */
                     "application/json": components["schemas"]["ErrorDto"];
                 };
             };
@@ -2769,6 +4001,14 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
+                    /**
+                     * @example {
+                     *       "statusCode": 503,
+                     *       "code": "UNAVAILABLE",
+                     *       "message": "Database unavailable. Check configuration and retry.",
+                     *       "requestId": "dev-request-001"
+                     *     }
+                     */
                     "application/json": components["schemas"]["ErrorDto"];
                 };
             };
@@ -2789,6 +4029,13 @@ export interface operations {
         };
         requestBody: {
             content: {
+                /**
+                 * @example {
+                 *       "version": 1,
+                 *       "kind": "issue",
+                 *       "csr": "DEMO example"
+                 *     }
+                 */
                 "application/json": components["schemas"]["CertificateRequestDto"];
             };
         };
@@ -2807,6 +4054,14 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
+                    /**
+                     * @example {
+                     *       "statusCode": 400,
+                     *       "code": "VALIDATION_ERROR",
+                     *       "message": "Check required fields and values.",
+                     *       "requestId": "dev-request-001"
+                     *     }
+                     */
                     "application/json": components["schemas"]["ErrorDto"];
                 };
             };
@@ -2816,6 +4071,14 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
+                    /**
+                     * @example {
+                     *       "statusCode": 401,
+                     *       "code": "UNAUTHORIZED",
+                     *       "message": "A Clerk session token is required.",
+                     *       "requestId": "dev-request-001"
+                     *     }
+                     */
                     "application/json": components["schemas"]["ErrorDto"];
                 };
             };
@@ -2825,6 +4088,14 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
+                    /**
+                     * @example {
+                     *       "statusCode": 403,
+                     *       "code": "FORBIDDEN",
+                     *       "message": "This operation requires administrator permission.",
+                     *       "requestId": "dev-request-001"
+                     *     }
+                     */
                     "application/json": components["schemas"]["ErrorDto"];
                 };
             };
@@ -2834,6 +4105,14 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
+                    /**
+                     * @example {
+                     *       "statusCode": 404,
+                     *       "code": "NOT_FOUND",
+                     *       "message": "Robot not found.",
+                     *       "requestId": "dev-request-001"
+                     *     }
+                     */
                     "application/json": components["schemas"]["ErrorDto"];
                 };
             };
@@ -2843,6 +4122,14 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
+                    /**
+                     * @example {
+                     *       "statusCode": 409,
+                     *       "code": "CONFLICT",
+                     *       "message": "This robot changed. Reload and review your changes.",
+                     *       "requestId": "dev-request-001"
+                     *     }
+                     */
                     "application/json": components["schemas"]["ErrorDto"];
                 };
             };
@@ -2852,6 +4139,14 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
+                    /**
+                     * @example {
+                     *       "statusCode": 503,
+                     *       "code": "UNAVAILABLE",
+                     *       "message": "Database unavailable. Check configuration and retry.",
+                     *       "requestId": "dev-request-001"
+                     *     }
+                     */
                     "application/json": components["schemas"]["ErrorDto"];
                 };
             };
@@ -2885,6 +4180,14 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
+                    /**
+                     * @example {
+                     *       "statusCode": 400,
+                     *       "code": "VALIDATION_ERROR",
+                     *       "message": "Check required fields and values.",
+                     *       "requestId": "dev-request-001"
+                     *     }
+                     */
                     "application/json": components["schemas"]["ErrorDto"];
                 };
             };
@@ -2894,6 +4197,14 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
+                    /**
+                     * @example {
+                     *       "statusCode": 401,
+                     *       "code": "UNAUTHORIZED",
+                     *       "message": "A Clerk session token is required.",
+                     *       "requestId": "dev-request-001"
+                     *     }
+                     */
                     "application/json": components["schemas"]["ErrorDto"];
                 };
             };
@@ -2903,6 +4214,14 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
+                    /**
+                     * @example {
+                     *       "statusCode": 403,
+                     *       "code": "FORBIDDEN",
+                     *       "message": "This operation requires administrator permission.",
+                     *       "requestId": "dev-request-001"
+                     *     }
+                     */
                     "application/json": components["schemas"]["ErrorDto"];
                 };
             };
@@ -2912,6 +4231,14 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
+                    /**
+                     * @example {
+                     *       "statusCode": 404,
+                     *       "code": "NOT_FOUND",
+                     *       "message": "Robot not found.",
+                     *       "requestId": "dev-request-001"
+                     *     }
+                     */
                     "application/json": components["schemas"]["ErrorDto"];
                 };
             };
@@ -2921,6 +4248,14 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
+                    /**
+                     * @example {
+                     *       "statusCode": 409,
+                     *       "code": "CONFLICT",
+                     *       "message": "This robot changed. Reload and review your changes.",
+                     *       "requestId": "dev-request-001"
+                     *     }
+                     */
                     "application/json": components["schemas"]["ErrorDto"];
                 };
             };
@@ -2930,6 +4265,14 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
+                    /**
+                     * @example {
+                     *       "statusCode": 503,
+                     *       "code": "UNAVAILABLE",
+                     *       "message": "Database unavailable. Check configuration and retry.",
+                     *       "requestId": "dev-request-001"
+                     *     }
+                     */
                     "application/json": components["schemas"]["ErrorDto"];
                 };
             };
@@ -2976,6 +4319,14 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
+                    /**
+                     * @example {
+                     *       "statusCode": 400,
+                     *       "code": "VALIDATION_ERROR",
+                     *       "message": "Check required fields and values.",
+                     *       "requestId": "dev-request-001"
+                     *     }
+                     */
                     "application/json": components["schemas"]["ErrorDto"];
                 };
             };
@@ -2985,6 +4336,14 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
+                    /**
+                     * @example {
+                     *       "statusCode": 401,
+                     *       "code": "UNAUTHORIZED",
+                     *       "message": "A Clerk session token is required.",
+                     *       "requestId": "dev-request-001"
+                     *     }
+                     */
                     "application/json": components["schemas"]["ErrorDto"];
                 };
             };
@@ -2994,6 +4353,14 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
+                    /**
+                     * @example {
+                     *       "statusCode": 403,
+                     *       "code": "FORBIDDEN",
+                     *       "message": "This operation requires administrator permission.",
+                     *       "requestId": "dev-request-001"
+                     *     }
+                     */
                     "application/json": components["schemas"]["ErrorDto"];
                 };
             };
@@ -3003,6 +4370,14 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
+                    /**
+                     * @example {
+                     *       "statusCode": 404,
+                     *       "code": "NOT_FOUND",
+                     *       "message": "Robot not found.",
+                     *       "requestId": "dev-request-001"
+                     *     }
+                     */
                     "application/json": components["schemas"]["ErrorDto"];
                 };
             };
@@ -3012,6 +4387,14 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
+                    /**
+                     * @example {
+                     *       "statusCode": 409,
+                     *       "code": "CONFLICT",
+                     *       "message": "This robot changed. Reload and review your changes.",
+                     *       "requestId": "dev-request-001"
+                     *     }
+                     */
                     "application/json": components["schemas"]["ErrorDto"];
                 };
             };
@@ -3021,6 +4404,14 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
+                    /**
+                     * @example {
+                     *       "statusCode": 503,
+                     *       "code": "UNAVAILABLE",
+                     *       "message": "Database unavailable. Check configuration and retry.",
+                     *       "requestId": "dev-request-001"
+                     *     }
+                     */
                     "application/json": components["schemas"]["ErrorDto"];
                 };
             };
@@ -3061,6 +4452,14 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
+                    /**
+                     * @example {
+                     *       "statusCode": 400,
+                     *       "code": "VALIDATION_ERROR",
+                     *       "message": "Check required fields and values.",
+                     *       "requestId": "dev-request-001"
+                     *     }
+                     */
                     "application/json": components["schemas"]["ErrorDto"];
                 };
             };
@@ -3070,6 +4469,14 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
+                    /**
+                     * @example {
+                     *       "statusCode": 401,
+                     *       "code": "UNAUTHORIZED",
+                     *       "message": "A Clerk session token is required.",
+                     *       "requestId": "dev-request-001"
+                     *     }
+                     */
                     "application/json": components["schemas"]["ErrorDto"];
                 };
             };
@@ -3079,6 +4486,14 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
+                    /**
+                     * @example {
+                     *       "statusCode": 403,
+                     *       "code": "FORBIDDEN",
+                     *       "message": "This operation requires administrator permission.",
+                     *       "requestId": "dev-request-001"
+                     *     }
+                     */
                     "application/json": components["schemas"]["ErrorDto"];
                 };
             };
@@ -3088,6 +4503,14 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
+                    /**
+                     * @example {
+                     *       "statusCode": 404,
+                     *       "code": "NOT_FOUND",
+                     *       "message": "Robot not found.",
+                     *       "requestId": "dev-request-001"
+                     *     }
+                     */
                     "application/json": components["schemas"]["ErrorDto"];
                 };
             };
@@ -3097,6 +4520,14 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
+                    /**
+                     * @example {
+                     *       "statusCode": 409,
+                     *       "code": "CONFLICT",
+                     *       "message": "This robot changed. Reload and review your changes.",
+                     *       "requestId": "dev-request-001"
+                     *     }
+                     */
                     "application/json": components["schemas"]["ErrorDto"];
                 };
             };
@@ -3106,6 +4537,14 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
+                    /**
+                     * @example {
+                     *       "statusCode": 503,
+                     *       "code": "UNAVAILABLE",
+                     *       "message": "Database unavailable. Check configuration and retry.",
+                     *       "requestId": "dev-request-001"
+                     *     }
+                     */
                     "application/json": components["schemas"]["ErrorDto"];
                 };
             };
@@ -3125,6 +4564,11 @@ export interface operations {
         };
         requestBody: {
             content: {
+                /**
+                 * @example {
+                 *       "read": true
+                 *     }
+                 */
                 "application/json": components["schemas"]["ReadNotificationDto"];
             };
         };
@@ -3143,6 +4587,14 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
+                    /**
+                     * @example {
+                     *       "statusCode": 400,
+                     *       "code": "VALIDATION_ERROR",
+                     *       "message": "Check required fields and values.",
+                     *       "requestId": "dev-request-001"
+                     *     }
+                     */
                     "application/json": components["schemas"]["ErrorDto"];
                 };
             };
@@ -3152,6 +4604,14 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
+                    /**
+                     * @example {
+                     *       "statusCode": 401,
+                     *       "code": "UNAUTHORIZED",
+                     *       "message": "A Clerk session token is required.",
+                     *       "requestId": "dev-request-001"
+                     *     }
+                     */
                     "application/json": components["schemas"]["ErrorDto"];
                 };
             };
@@ -3161,6 +4621,14 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
+                    /**
+                     * @example {
+                     *       "statusCode": 403,
+                     *       "code": "FORBIDDEN",
+                     *       "message": "This operation requires administrator permission.",
+                     *       "requestId": "dev-request-001"
+                     *     }
+                     */
                     "application/json": components["schemas"]["ErrorDto"];
                 };
             };
@@ -3170,6 +4638,14 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
+                    /**
+                     * @example {
+                     *       "statusCode": 404,
+                     *       "code": "NOT_FOUND",
+                     *       "message": "Robot not found.",
+                     *       "requestId": "dev-request-001"
+                     *     }
+                     */
                     "application/json": components["schemas"]["ErrorDto"];
                 };
             };
@@ -3179,6 +4655,14 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
+                    /**
+                     * @example {
+                     *       "statusCode": 409,
+                     *       "code": "CONFLICT",
+                     *       "message": "This robot changed. Reload and review your changes.",
+                     *       "requestId": "dev-request-001"
+                     *     }
+                     */
                     "application/json": components["schemas"]["ErrorDto"];
                 };
             };
@@ -3188,6 +4672,14 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
+                    /**
+                     * @example {
+                     *       "statusCode": 503,
+                     *       "code": "UNAVAILABLE",
+                     *       "message": "Database unavailable. Check configuration and retry.",
+                     *       "requestId": "dev-request-001"
+                     *     }
+                     */
                     "application/json": components["schemas"]["ErrorDto"];
                 };
             };
@@ -3226,6 +4718,14 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
+                    /**
+                     * @example {
+                     *       "statusCode": 400,
+                     *       "code": "VALIDATION_ERROR",
+                     *       "message": "Check required fields and values.",
+                     *       "requestId": "dev-request-001"
+                     *     }
+                     */
                     "application/json": components["schemas"]["ErrorDto"];
                 };
             };
@@ -3235,6 +4735,14 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
+                    /**
+                     * @example {
+                     *       "statusCode": 401,
+                     *       "code": "UNAUTHORIZED",
+                     *       "message": "A Clerk session token is required.",
+                     *       "requestId": "dev-request-001"
+                     *     }
+                     */
                     "application/json": components["schemas"]["ErrorDto"];
                 };
             };
@@ -3244,6 +4752,14 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
+                    /**
+                     * @example {
+                     *       "statusCode": 403,
+                     *       "code": "FORBIDDEN",
+                     *       "message": "This operation requires administrator permission.",
+                     *       "requestId": "dev-request-001"
+                     *     }
+                     */
                     "application/json": components["schemas"]["ErrorDto"];
                 };
             };
@@ -3253,6 +4769,14 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
+                    /**
+                     * @example {
+                     *       "statusCode": 404,
+                     *       "code": "NOT_FOUND",
+                     *       "message": "Robot not found.",
+                     *       "requestId": "dev-request-001"
+                     *     }
+                     */
                     "application/json": components["schemas"]["ErrorDto"];
                 };
             };
@@ -3262,6 +4786,14 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
+                    /**
+                     * @example {
+                     *       "statusCode": 409,
+                     *       "code": "CONFLICT",
+                     *       "message": "This robot changed. Reload and review your changes.",
+                     *       "requestId": "dev-request-001"
+                     *     }
+                     */
                     "application/json": components["schemas"]["ErrorDto"];
                 };
             };
@@ -3271,6 +4803,14 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
+                    /**
+                     * @example {
+                     *       "statusCode": 413,
+                     *       "code": "FILE_TOO_LARGE",
+                     *       "message": "CSV exceeds 2 MB.",
+                     *       "requestId": "dev-request-001"
+                     *     }
+                     */
                     "application/json": components["schemas"]["ErrorDto"];
                 };
             };
@@ -3280,6 +4820,14 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
+                    /**
+                     * @example {
+                     *       "statusCode": 422,
+                     *       "code": "UNPROCESSABLE_ENTITY",
+                     *       "message": "Fix all preview errors before importing.",
+                     *       "requestId": "dev-request-001"
+                     *     }
+                     */
                     "application/json": components["schemas"]["ErrorDto"];
                 };
             };
@@ -3289,6 +4837,14 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
+                    /**
+                     * @example {
+                     *       "statusCode": 503,
+                     *       "code": "UNAVAILABLE",
+                     *       "message": "Database unavailable. Check configuration and retry.",
+                     *       "requestId": "dev-request-001"
+                     *     }
+                     */
                     "application/json": components["schemas"]["ErrorDto"];
                 };
             };
@@ -3310,6 +4866,7 @@ export interface operations {
         };
         requestBody: {
             content: {
+                /** @example {} */
                 "application/json": components["schemas"]["EmptyDto"];
             };
         };
@@ -3328,6 +4885,14 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
+                    /**
+                     * @example {
+                     *       "statusCode": 400,
+                     *       "code": "VALIDATION_ERROR",
+                     *       "message": "Check required fields and values.",
+                     *       "requestId": "dev-request-001"
+                     *     }
+                     */
                     "application/json": components["schemas"]["ErrorDto"];
                 };
             };
@@ -3337,6 +4902,14 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
+                    /**
+                     * @example {
+                     *       "statusCode": 401,
+                     *       "code": "UNAUTHORIZED",
+                     *       "message": "A Clerk session token is required.",
+                     *       "requestId": "dev-request-001"
+                     *     }
+                     */
                     "application/json": components["schemas"]["ErrorDto"];
                 };
             };
@@ -3346,6 +4919,14 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
+                    /**
+                     * @example {
+                     *       "statusCode": 403,
+                     *       "code": "FORBIDDEN",
+                     *       "message": "This operation requires administrator permission.",
+                     *       "requestId": "dev-request-001"
+                     *     }
+                     */
                     "application/json": components["schemas"]["ErrorDto"];
                 };
             };
@@ -3355,6 +4936,14 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
+                    /**
+                     * @example {
+                     *       "statusCode": 404,
+                     *       "code": "NOT_FOUND",
+                     *       "message": "Robot not found.",
+                     *       "requestId": "dev-request-001"
+                     *     }
+                     */
                     "application/json": components["schemas"]["ErrorDto"];
                 };
             };
@@ -3364,6 +4953,14 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
+                    /**
+                     * @example {
+                     *       "statusCode": 409,
+                     *       "code": "CONFLICT",
+                     *       "message": "This robot changed. Reload and review your changes.",
+                     *       "requestId": "dev-request-001"
+                     *     }
+                     */
                     "application/json": components["schemas"]["ErrorDto"];
                 };
             };
@@ -3373,6 +4970,14 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
+                    /**
+                     * @example {
+                     *       "statusCode": 503,
+                     *       "code": "UNAVAILABLE",
+                     *       "message": "Database unavailable. Check configuration and retry.",
+                     *       "requestId": "dev-request-001"
+                     *     }
+                     */
                     "application/json": components["schemas"]["ErrorDto"];
                 };
             };
