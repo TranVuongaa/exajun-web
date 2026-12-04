@@ -1,10 +1,15 @@
 import { Suspense } from "react";
-import { auth } from "@clerk/nextjs/server";
+import { requireUser } from "@/src/lib/auth/server";
+import { SessionProvider } from "@/src/lib/auth/session";
 import { ExajunDashboard } from "@/src/features/exajun/ExajunDashboard";
 
 async function AuthenticatedDashboard() {
-  await auth.protect();
-  return <ExajunDashboard />;
+  const user = await requireUser();
+  return (
+    <SessionProvider user={user}>
+      <ExajunDashboard />
+    </SessionProvider>
+  );
 }
 
 export default function Home() {

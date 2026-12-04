@@ -9,7 +9,7 @@ const { chromium } = loadPackage(process.env.PLAYWRIGHT_MODULE || "playwright");
 const account = JSON.parse(
   fs.readFileSync(
     process.env.REGISTRY_DEMO_ACCOUNT_FILE ||
-      "../exajun-api/.tmp/demo-account.json",
+      "../exajun-api/.tmp/local-account.json",
     "utf8",
   ),
 );
@@ -28,26 +28,18 @@ fs.mkdirSync(output, { recursive: true });
   page.on("pageerror", (error) => errors.push(error.message));
   try {
     await page.goto(base + "/robots");
-    await page.getByLabel("Email address", { exact: true }).fill(account.email);
-    await page.getByRole("button", { name: "Continue", exact: true }).click();
-    await page.getByLabel("Password", { exact: true }).fill(account.password);
-    await page.getByRole("button", { name: "Continue", exact: true }).click();
-    await page.waitForURL(
-      (url) =>
-        !url.pathname.startsWith("/sign-in") ||
-        url.pathname.includes("client-trust"),
-      { timeout: 30000 },
-    );
-    if (page.url().includes("client-trust")) {
-      await page.getByText("Check your email", { exact: true }).waitFor();
-      await page.waitForTimeout(2000); // Clerk prepares the new-device email challenge asynchronously.
-      await page
-        .getByRole("textbox", { name: "Enter verification code" })
-        .fill("424242");
-    }
-    await page.waitForURL((url) => !url.pathname.startsWith("/sign-in"), {
-      timeout: 30000,
-    });
+    await page.getByLabel('Email address',{exact:true}).fill(account.email);
+    await page.getByLabel('Password',{exact:true}).fill('wrong-password');
+    await page.getByRole('button',{name:'Sign in',exact:true}).click();
+    await page.getByRole('alert').waitFor();
+    await page.getByLabel('Password',{exact:true}).fill(account.password);
+    await page.getByRole('button',{name:'Sign in',exact:true}).click();
+    await page.waitForURL(url=>url.pathname==='/robots');
+    const sessionCookie=(await context.cookies()).find(cookie=>cookie.name==='exajun_session');
+    assert(sessionCookie?.httpOnly);assert.equal(sessionCookie.sameSite,'Lax');
+    assert(!(await page.evaluate(()=>document.cookie)).includes('exajun_session'));
+    const csrf=await context.request.post(base+'/api/auth/logout',{headers:{Origin:'https://untrusted.example'}});
+    assert.equal(csrf.status(),403);
     await page.goto(base + "/robots");
     await page.getByRole("heading", { name: /Robot Inventory/ }).waitFor();
     await page.getByRole("heading", { name: /Robot Identity/ }).waitFor();
@@ -59,7 +51,7 @@ fs.mkdirSync(output, { recursive: true });
       path: path.join(output, "desktop.png"),
       fullPage: true,
     });
-    console.log("PASS real Clerk login and Registry loaded");
+    console.log("PASS database password login, HttpOnly cookie, CSRF protection and Registry loaded");
     if (process.env.REGISTRY_STATES_ONLY === "true") {
       await verifyStates(page);
       assert.deepEqual(errors, []);
@@ -206,7 +198,7 @@ fs.mkdirSync(output, { recursive: true });
     await dialog.getByRole("button", { name: "Cancel", exact: true }).click();
     console.log("PASS filtered CSV export and invalid preview prevents commit");
     // An API outage must retain an explicitly stale snapshot, never turn it into empty inventory.
-    await page.route("**/api/v1/robots?*", (route) =>
+    await page.route("**/api/registry/robots?*", (route) =>
       route.fulfill({
         status: 503,
         contentType: "application/json",
@@ -215,7 +207,7 @@ fs.mkdirSync(output, { recursive: true });
     );
     await page.evaluate(() => window.dispatchEvent(new Event("online")));
     await page.getByText(/Stale snapshot/).waitFor();
-    await page.unroute("**/api/v1/robots?*");
+    await page.unroute("**/api/registry/robots?*");
     await page.evaluate(() => window.dispatchEvent(new Event("online")));
     await page.getByText(/Stale snapshot/).waitFor({ state: "hidden" });
     console.log("PASS stale data and reconnection");
@@ -326,7 +318,8 @@ fs.mkdirSync(output, { recursive: true });
       .click();
     await page.getByRole("button", { name: "Sign out", exact: true }).click();
     await page.waitForURL((url) => url.pathname.startsWith("/sign-in"));
-    console.log("PASS notifications and sign out");
+    assert.equal((await context.request.get(base+"/api/registry/me")).status(),401);
+    console.log("PASS notifications, sign out and protected access after logout");
     assert.deepEqual(errors, [], "No browser errors");
   } catch (error) {
     await page.screenshot({
@@ -352,7 +345,7 @@ async function verifyStates(page) {
   await dialog
     .getByLabel("Name", { exact: true })
     .fill("Unsaved conflict draft");
-  await page.route("**/api/v1/robots/*", (route) =>
+  await page.route("**/api/registry/robots/*", (route) =>
     route.request().method() === "PATCH"
       ? route.fulfill({
           status: 409,
@@ -376,7 +369,7 @@ async function verifyStates(page) {
     "Unsaved conflict draft",
   );
   await dialog.getByRole("button", { name: "Cancel", exact: true }).click();
-  await page.unroute("**/api/v1/robots/*");
+  await page.unroute("**/api/registry/robots/*");
   console.log("PASS 409 preserves draft through explicit version reload");
   const search = page.getByRole("textbox", {
     name: "Search inventory",
@@ -406,7 +399,7 @@ async function verifyStates(page) {
     .getByRole("button", { name: "Clear selection", exact: true })
     .click();
   console.log("PASS empty state, pagination, sort, selection");
-  await page.route("**/api/v1/me", async (route) => {
+  await page.route("**/api/registry/me", async (route) => {
     const response = await route.fetch();
     const data = await response.json();
     await route.fulfill({
@@ -429,8 +422,8 @@ async function verifyStates(page) {
       .count(),
     0,
   );
-  await page.unroute("**/api/v1/me");
-  await page.route("**/api/v1/robots/*", (route) =>
+  await page.unroute("**/api/registry/me");
+  await page.route("**/api/registry/robots/*", (route) =>
     route.fulfill({
       status: 403,
       contentType: "application/json",
@@ -446,7 +439,7 @@ async function verifyStates(page) {
     1,
     "Denied detail must clear private snapshot; inventory retains its authorized row",
   );
-  await page.unroute("**/api/v1/robots/*");
+  await page.unroute("**/api/registry/robots/*");
   console.log(
     "PASS viewer action gating and denied detail clears snapshot (test-only response stubs; backend authorization separately tested)",
   );

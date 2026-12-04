@@ -2,7 +2,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { useSearchParams, useRouter } from "next/navigation";
-import { useClerk } from "@clerk/nextjs";
+import { signOut } from "@/src/lib/auth/session";
 import {
   Bot as RobotIcon,
   Search,
@@ -64,7 +64,6 @@ import s from "./Registry.module.css";
 export function Registry() {
   const params = useSearchParams();
   const router = useRouter();
-  const clerk = useClerk();
   const org = params.get("org") ?? "";
   const profileApi = useRegistryApi(org);
   const [revision, setRevision] = useState(0);
@@ -420,7 +419,11 @@ export function Registry() {
                 </label>
               )}
               <Button
-                onClick={() => void clerk.signOut({ redirectUrl: "/sign-in" })}
+                onClick={() =>
+                  void signOut().catch((error) =>
+                    setActionError(new ApiError(503, error.message)),
+                  )
+                }
               >
                 Sign out
               </Button>
@@ -477,7 +480,7 @@ export function Registry() {
             <Loading label="Loading your Registry membership…" />
           ) : !me ? (
             <Empty>
-              Registry access is unavailable. A Clerk account must have a
+              Registry access is unavailable. Your database account must have a
               Registry organization membership.
             </Empty>
           ) : (

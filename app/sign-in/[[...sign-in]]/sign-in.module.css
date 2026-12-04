@@ -1,0 +1,57 @@
+.page {
+  min-height: 100dvh;
+  display: grid;
+  place-items: center;
+  padding: var(--space-5);
+  background: var(--background);
+}
+.card {
+  width: 100%;
+  max-width: 420px;
+  padding: var(--space-6);
+  border: 1px solid var(--metal);
+  border-radius: var(--radius);
+  background: var(--panel-fill);
+  display: grid;
+  gap: var(--space-4);
+}
+.card h1 {
+  font-family: var(--font-exo);
+  font-size: var(--text-2xl);
+}
+.brand {
+  font-weight: 700;
+  letter-spacing: 3px;
+}
+.card p,
+.card small {
+  color: var(--secondary);
+}
+.card label {
+  display: grid;
+  gap: var(--space-2);
+}
+.card input {
+  padding: var(--space-3);
+  width: 100%;
+  border: 1px solid var(--metal-dark);
+  background: var(--control-fill);
+  color: var(--foreground);
+  border-radius: var(--radius-small);
+}
+.card button {
+  padding: var(--space-3);
+  background: var(--silver-fill);
+  color: var(--ink);
+  font-weight: 700;
+  border: 0;
+  clip-path: var(--chamfer);
+}
+.card button:disabled {
+  opacity: 0.6;
+}
+.card .error {
+  color: var(--danger);
+  border: 1px solid currentColor;
+  padding: var(--space-3);
+}

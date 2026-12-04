@@ -33,7 +33,7 @@ export interface paths {
         };
         /**
          * Read current account and organization
-         * @description Requires viewer or higher. Data is scoped to the current organization. Development examples are synthetic. Seed catalogs with npm run db:seed. Use a Clerk session token from the same development instance; copy resource IDs and versions from current list/detail responses. Send a fresh Idempotency-Key for each new operation and reuse it only for a retry.
+         * @description Requires viewer or higher. Data is scoped to the current organization. Development examples are synthetic. Seed catalogs with npm run db:seed. Use a database session token from POST /api/v1/auth/login; copy resource IDs and versions from current list/detail responses. Send a fresh Idempotency-Key for each new operation and reuse it only for a retry.
          */
         get: operations["RegistryController_me"];
         put?: never;
@@ -53,7 +53,7 @@ export interface paths {
         };
         /**
          * Read counts and demo marker
-         * @description Requires viewer or higher. Data is scoped to the current organization. Development examples are synthetic. Seed catalogs with npm run db:seed. Use a Clerk session token from the same development instance; copy resource IDs and versions from current list/detail responses. Send a fresh Idempotency-Key for each new operation and reuse it only for a retry.
+         * @description Requires viewer or higher. Data is scoped to the current organization. Development examples are synthetic. Seed catalogs with npm run db:seed. Use a database session token from POST /api/v1/auth/login; copy resource IDs and versions from current list/detail responses. Send a fresh Idempotency-Key for each new operation and reuse it only for a retry.
          */
         get: operations["RegistryController_summary"];
         put?: never;
@@ -73,7 +73,7 @@ export interface paths {
         };
         /**
          * Search robots, sites and groups
-         * @description Development examples are synthetic. Seed catalogs with npm run db:seed. Use a Clerk session token from the same development instance; copy resource IDs and versions from current list/detail responses. Send a fresh Idempotency-Key for each new operation and reuse it only for a retry.
+         * @description Development examples are synthetic. Seed catalogs with npm run db:seed. Use a database session token from POST /api/v1/auth/login; copy resource IDs and versions from current list/detail responses. Send a fresh Idempotency-Key for each new operation and reuse it only for a retry.
          */
         get: operations["RegistryController_search"];
         put?: never;
@@ -93,13 +93,13 @@ export interface paths {
         };
         /**
          * Search, filter, sort and paginate inventory
-         * @description Requires viewer or higher. Data is scoped to the current organization. Development examples are synthetic. Seed catalogs with npm run db:seed. Use a Clerk session token from the same development instance; copy resource IDs and versions from current list/detail responses. Send a fresh Idempotency-Key for each new operation and reuse it only for a retry.
+         * @description Requires viewer or higher. Data is scoped to the current organization. Development examples are synthetic. Seed catalogs with npm run db:seed. Use a database session token from POST /api/v1/auth/login; copy resource IDs and versions from current list/detail responses. Send a fresh Idempotency-Key for each new operation and reuse it only for a retry.
          */
         get: operations["RegistryController_list"];
         put?: never;
         /**
          * Register a pending robot
-         * @description Requires operator or higher. Data is scoped to the current organization. Development examples are synthetic. Seed catalogs with npm run db:seed. Use a Clerk session token from the same development instance; copy resource IDs and versions from current list/detail responses. Send a fresh Idempotency-Key for each new operation and reuse it only for a retry.
+         * @description Requires operator or higher. Data is scoped to the current organization. Development examples are synthetic. Seed catalogs with npm run db:seed. Use a database session token from POST /api/v1/auth/login; copy resource IDs and versions from current list/detail responses. Send a fresh Idempotency-Key for each new operation and reuse it only for a retry.
          */
         post: operations["RegistryController_register"];
         delete?: never;
@@ -117,7 +117,7 @@ export interface paths {
         };
         /**
          * Export filtered robots or selected IDs
-         * @description Development examples are synthetic. Seed catalogs with npm run db:seed. Use a Clerk session token from the same development instance; copy resource IDs and versions from current list/detail responses. Send a fresh Idempotency-Key for each new operation and reuse it only for a retry.
+         * @description Development examples are synthetic. Seed catalogs with npm run db:seed. Use a database session token from POST /api/v1/auth/login; copy resource IDs and versions from current list/detail responses. Send a fresh Idempotency-Key for each new operation and reuse it only for a retry.
          */
         get: operations["RegistryController_export"];
         put?: never;
@@ -137,7 +137,7 @@ export interface paths {
         };
         /**
          * Read identity, groups, certificate and onboarding
-         * @description Requires viewer or higher. Data is scoped to the current organization. Development examples are synthetic. Seed catalogs with npm run db:seed. Use a Clerk session token from the same development instance; copy resource IDs and versions from current list/detail responses. Send a fresh Idempotency-Key for each new operation and reuse it only for a retry.
+         * @description Requires viewer or higher. Data is scoped to the current organization. Development examples are synthetic. Seed catalogs with npm run db:seed. Use a database session token from POST /api/v1/auth/login; copy resource IDs and versions from current list/detail responses. Send a fresh Idempotency-Key for each new operation and reuse it only for a retry.
          */
         get: operations["RegistryController_robot"];
         put?: never;
@@ -147,7 +147,7 @@ export interface paths {
         head?: never;
         /**
          * Edit robot identity
-         * @description Requires operator or higher. Data is scoped to the current organization. Development examples are synthetic. Seed catalogs with npm run db:seed. Use a Clerk session token from the same development instance; copy resource IDs and versions from current list/detail responses. Send a fresh Idempotency-Key for each new operation and reuse it only for a retry.
+         * @description Requires operator or higher. Data is scoped to the current organization. Development examples are synthetic. Seed catalogs with npm run db:seed. Use a database session token from POST /api/v1/auth/login; copy resource IDs and versions from current list/detail responses. Send a fresh Idempotency-Key for each new operation and reuse it only for a retry.
          */
         patch: operations["RegistryController_edit"];
         trace?: never;
@@ -163,7 +163,7 @@ export interface paths {
         put?: never;
         /**
          * Archive robot and revoke synthetic credentials
-         * @description Requires administrator or higher. Data is scoped to the current organization. Development examples are synthetic. Seed catalogs with npm run db:seed. Use a Clerk session token from the same development instance; copy resource IDs and versions from current list/detail responses. Send a fresh Idempotency-Key for each new operation and reuse it only for a retry.
+         * @description Requires administrator or higher. Data is scoped to the current organization. Development examples are synthetic. Seed catalogs with npm run db:seed. Use a database session token from POST /api/v1/auth/login; copy resource IDs and versions from current list/detail responses. Send a fresh Idempotency-Key for each new operation and reuse it only for a retry.
          */
         post: operations["RegistryController_archive"];
         delete?: never;
@@ -181,7 +181,7 @@ export interface paths {
         };
         /**
          * List robot-models
-         * @description Requires viewer or higher. Data is scoped to the current organization. Development examples are synthetic. Seed catalogs with npm run db:seed. Use a Clerk session token from the same development instance; copy resource IDs and versions from current list/detail responses. Send a fresh Idempotency-Key for each new operation and reuse it only for a retry.
+         * @description Requires viewer or higher. Data is scoped to the current organization. Development examples are synthetic. Seed catalogs with npm run db:seed. Use a database session token from POST /api/v1/auth/login; copy resource IDs and versions from current list/detail responses. Send a fresh Idempotency-Key for each new operation and reuse it only for a retry.
          */
         get: operations["RegistryController_robotmodels"];
         put?: never;
@@ -201,7 +201,7 @@ export interface paths {
         };
         /**
          * List owners
-         * @description Requires viewer or higher. Data is scoped to the current organization. Development examples are synthetic. Seed catalogs with npm run db:seed. Use a Clerk session token from the same development instance; copy resource IDs and versions from current list/detail responses. Send a fresh Idempotency-Key for each new operation and reuse it only for a retry.
+         * @description Requires viewer or higher. Data is scoped to the current organization. Development examples are synthetic. Seed catalogs with npm run db:seed. Use a database session token from POST /api/v1/auth/login; copy resource IDs and versions from current list/detail responses. Send a fresh Idempotency-Key for each new operation and reuse it only for a retry.
          */
         get: operations["RegistryController_owners"];
         put?: never;
@@ -221,7 +221,7 @@ export interface paths {
         };
         /**
          * List sites
-         * @description Requires viewer or higher. Data is scoped to the current organization. Development examples are synthetic. Seed catalogs with npm run db:seed. Use a Clerk session token from the same development instance; copy resource IDs and versions from current list/detail responses. Send a fresh Idempotency-Key for each new operation and reuse it only for a retry.
+         * @description Requires viewer or higher. Data is scoped to the current organization. Development examples are synthetic. Seed catalogs with npm run db:seed. Use a database session token from POST /api/v1/auth/login; copy resource IDs and versions from current list/detail responses. Send a fresh Idempotency-Key for each new operation and reuse it only for a retry.
          */
         get: operations["RegistryController_sites"];
         put?: never;
@@ -241,13 +241,13 @@ export interface paths {
         };
         /**
          * List groups and member counts
-         * @description Requires viewer or higher. Data is scoped to the current organization. Development examples are synthetic. Seed catalogs with npm run db:seed. Use a Clerk session token from the same development instance; copy resource IDs and versions from current list/detail responses. Send a fresh Idempotency-Key for each new operation and reuse it only for a retry.
+         * @description Requires viewer or higher. Data is scoped to the current organization. Development examples are synthetic. Seed catalogs with npm run db:seed. Use a database session token from POST /api/v1/auth/login; copy resource IDs and versions from current list/detail responses. Send a fresh Idempotency-Key for each new operation and reuse it only for a retry.
          */
         get: operations["RegistryController_groups"];
         put?: never;
         /**
          * Create group
-         * @description Requires operator or higher. Data is scoped to the current organization. Development examples are synthetic. Seed catalogs with npm run db:seed. Use a Clerk session token from the same development instance; copy resource IDs and versions from current list/detail responses. Send a fresh Idempotency-Key for each new operation and reuse it only for a retry.
+         * @description Requires operator or higher. Data is scoped to the current organization. Development examples are synthetic. Seed catalogs with npm run db:seed. Use a database session token from POST /api/v1/auth/login; copy resource IDs and versions from current list/detail responses. Send a fresh Idempotency-Key for each new operation and reuse it only for a retry.
          */
         post: operations["RegistryController_createGroup"];
         delete?: never;
@@ -268,14 +268,14 @@ export interface paths {
         post?: never;
         /**
          * Delete empty group
-         * @description Requires operator or higher. Data is scoped to the current organization. Development examples are synthetic. Seed catalogs with npm run db:seed. Use a Clerk session token from the same development instance; copy resource IDs and versions from current list/detail responses. Send a fresh Idempotency-Key for each new operation and reuse it only for a retry.
+         * @description Requires operator or higher. Data is scoped to the current organization. Development examples are synthetic. Seed catalogs with npm run db:seed. Use a database session token from POST /api/v1/auth/login; copy resource IDs and versions from current list/detail responses. Send a fresh Idempotency-Key for each new operation and reuse it only for a retry.
          */
         delete: operations["RegistryController_deleteGroup"];
         options?: never;
         head?: never;
         /**
          * Edit group
-         * @description Requires operator or higher. Data is scoped to the current organization. Development examples are synthetic. Seed catalogs with npm run db:seed. Use a Clerk session token from the same development instance; copy resource IDs and versions from current list/detail responses. Send a fresh Idempotency-Key for each new operation and reuse it only for a retry.
+         * @description Requires operator or higher. Data is scoped to the current organization. Development examples are synthetic. Seed catalogs with npm run db:seed. Use a database session token from POST /api/v1/auth/login; copy resource IDs and versions from current list/detail responses. Send a fresh Idempotency-Key for each new operation and reuse it only for a retry.
          */
         patch: operations["RegistryController_editGroup"];
         trace?: never;
@@ -290,7 +290,7 @@ export interface paths {
         get?: never;
         /**
          * Replace group assignments atomically
-         * @description Requires operator or higher. Data is scoped to the current organization. Development examples are synthetic. Seed catalogs with npm run db:seed. Use a Clerk session token from the same development instance; copy resource IDs and versions from current list/detail responses. Send a fresh Idempotency-Key for each new operation and reuse it only for a retry.
+         * @description Requires operator or higher. Data is scoped to the current organization. Development examples are synthetic. Seed catalogs with npm run db:seed. Use a database session token from POST /api/v1/auth/login; copy resource IDs and versions from current list/detail responses. Send a fresh Idempotency-Key for each new operation and reuse it only for a retry.
          */
         put: operations["RegistryController_assign"];
         post?: never;
@@ -309,7 +309,7 @@ export interface paths {
         };
         /**
          * List registration requests
-         * @description Requires viewer or higher. Data is scoped to the current organization. Development examples are synthetic. Seed catalogs with npm run db:seed. Use a Clerk session token from the same development instance; copy resource IDs and versions from current list/detail responses. Send a fresh Idempotency-Key for each new operation and reuse it only for a retry.
+         * @description Requires viewer or higher. Data is scoped to the current organization. Development examples are synthetic. Seed catalogs with npm run db:seed. Use a database session token from POST /api/v1/auth/login; copy resource IDs and versions from current list/detail responses. Send a fresh Idempotency-Key for each new operation and reuse it only for a retry.
          */
         get: operations["RegistryController_requests"];
         put?: never;
@@ -331,7 +331,7 @@ export interface paths {
         put?: never;
         /**
          * Resubmit rejected registration
-         * @description Requires operator or higher. Data is scoped to the current organization. Development examples are synthetic. Seed catalogs with npm run db:seed. Use a Clerk session token from the same development instance; copy resource IDs and versions from current list/detail responses. Send a fresh Idempotency-Key for each new operation and reuse it only for a retry.
+         * @description Requires operator or higher. Data is scoped to the current organization. Development examples are synthetic. Seed catalogs with npm run db:seed. Use a database session token from POST /api/v1/auth/login; copy resource IDs and versions from current list/detail responses. Send a fresh Idempotency-Key for each new operation and reuse it only for a retry.
          */
         post: operations["RegistryController_resubmit"];
         delete?: never;
@@ -351,7 +351,7 @@ export interface paths {
         put?: never;
         /**
          * Approve request without implying verified identity
-         * @description Requires administrator or higher. Data is scoped to the current organization. Development examples are synthetic. Seed catalogs with npm run db:seed. Use a Clerk session token from the same development instance; copy resource IDs and versions from current list/detail responses. Send a fresh Idempotency-Key for each new operation and reuse it only for a retry.
+         * @description Requires administrator or higher. Data is scoped to the current organization. Development examples are synthetic. Seed catalogs with npm run db:seed. Use a database session token from POST /api/v1/auth/login; copy resource IDs and versions from current list/detail responses. Send a fresh Idempotency-Key for each new operation and reuse it only for a retry.
          */
         post: operations["RegistryController_approve"];
         delete?: never;
@@ -371,7 +371,7 @@ export interface paths {
         put?: never;
         /**
          * Reject pending registration
-         * @description Requires administrator or higher. Data is scoped to the current organization. Development examples are synthetic. Seed catalogs with npm run db:seed. Use a Clerk session token from the same development instance; copy resource IDs and versions from current list/detail responses. Send a fresh Idempotency-Key for each new operation and reuse it only for a retry.
+         * @description Requires administrator or higher. Data is scoped to the current organization. Development examples are synthetic. Seed catalogs with npm run db:seed. Use a database session token from POST /api/v1/auth/login; copy resource IDs and versions from current list/detail responses. Send a fresh Idempotency-Key for each new operation and reuse it only for a retry.
          */
         post: operations["RegistryController_reject"];
         delete?: never;
@@ -391,7 +391,7 @@ export interface paths {
         put?: never;
         /**
          * Record simulated identity verification (DEMO only)
-         * @description Requires administrator or higher. Data is scoped to the current organization. Development examples are synthetic. Seed catalogs with npm run db:seed. Use a Clerk session token from the same development instance; copy resource IDs and versions from current list/detail responses. Send a fresh Idempotency-Key for each new operation and reuse it only for a retry.
+         * @description Requires administrator or higher. Data is scoped to the current organization. Development examples are synthetic. Seed catalogs with npm run db:seed. Use a database session token from POST /api/v1/auth/login; copy resource IDs and versions from current list/detail responses. Send a fresh Idempotency-Key for each new operation and reuse it only for a retry.
          */
         post: operations["RegistryController_verify"];
         delete?: never;
@@ -409,7 +409,7 @@ export interface paths {
         };
         /**
          * Read public certificate metadata and latest operation
-         * @description Development examples are synthetic. Seed catalogs with npm run db:seed. Use a Clerk session token from the same development instance; copy resource IDs and versions from current list/detail responses. Send a fresh Idempotency-Key for each new operation and reuse it only for a retry.
+         * @description Development examples are synthetic. Seed catalogs with npm run db:seed. Use a database session token from POST /api/v1/auth/login; copy resource IDs and versions from current list/detail responses. Send a fresh Idempotency-Key for each new operation and reuse it only for a retry.
          */
         get: operations["RegistryController_credentials"];
         put?: never;
@@ -431,7 +431,7 @@ export interface paths {
         put?: never;
         /**
          * Queue synthetic certificate issuance or rotation
-         * @description Administrator, DEMO only. No real device is contacted. Poll the Location URL for completion. Development examples are synthetic. Seed catalogs with npm run db:seed. Use a Clerk session token from the same development instance; copy resource IDs and versions from current list/detail responses. Send a fresh Idempotency-Key for each new operation and reuse it only for a retry.
+         * @description Administrator, DEMO only. No real device is contacted. Poll the Location URL for completion. Development examples are synthetic. Seed catalogs with npm run db:seed. Use a database session token from POST /api/v1/auth/login; copy resource IDs and versions from current list/detail responses. Send a fresh Idempotency-Key for each new operation and reuse it only for a retry.
          */
         post: operations["RegistryController_certificate"];
         delete?: never;
@@ -449,7 +449,7 @@ export interface paths {
         };
         /**
          * Read persisted certificate operation
-         * @description Requires viewer or higher. Data is scoped to the current organization. Development examples are synthetic. Seed catalogs with npm run db:seed. Use a Clerk session token from the same development instance; copy resource IDs and versions from current list/detail responses. Send a fresh Idempotency-Key for each new operation and reuse it only for a retry.
+         * @description Requires viewer or higher. Data is scoped to the current organization. Development examples are synthetic. Seed catalogs with npm run db:seed. Use a database session token from POST /api/v1/auth/login; copy resource IDs and versions from current list/detail responses. Send a fresh Idempotency-Key for each new operation and reuse it only for a retry.
          */
         get: operations["RegistryController_operation"];
         put?: never;
@@ -469,7 +469,7 @@ export interface paths {
         };
         /**
          * Read immutable audit history
-         * @description Requires viewer or higher. Data is scoped to the current organization. Development examples are synthetic. Seed catalogs with npm run db:seed. Use a Clerk session token from the same development instance; copy resource IDs and versions from current list/detail responses. Send a fresh Idempotency-Key for each new operation and reuse it only for a retry.
+         * @description Requires viewer or higher. Data is scoped to the current organization. Development examples are synthetic. Seed catalogs with npm run db:seed. Use a database session token from POST /api/v1/auth/login; copy resource IDs and versions from current list/detail responses. Send a fresh Idempotency-Key for each new operation and reuse it only for a retry.
          */
         get: operations["RegistryController_audit"];
         put?: never;
@@ -489,7 +489,7 @@ export interface paths {
         };
         /**
          * Read current user notifications
-         * @description Requires viewer or higher. Data is scoped to the current organization. Development examples are synthetic. Seed catalogs with npm run db:seed. Use a Clerk session token from the same development instance; copy resource IDs and versions from current list/detail responses. Send a fresh Idempotency-Key for each new operation and reuse it only for a retry.
+         * @description Requires viewer or higher. Data is scoped to the current organization. Development examples are synthetic. Seed catalogs with npm run db:seed. Use a database session token from POST /api/v1/auth/login; copy resource IDs and versions from current list/detail responses. Send a fresh Idempotency-Key for each new operation and reuse it only for a retry.
          */
         get: operations["RegistryController_notifications"];
         put?: never;
@@ -515,7 +515,7 @@ export interface paths {
         head?: never;
         /**
          * Mark notification read
-         * @description Requires viewer or higher. Data is scoped to the current organization. Development examples are synthetic. Seed catalogs with npm run db:seed. Use a Clerk session token from the same development instance; copy resource IDs and versions from current list/detail responses. Send a fresh Idempotency-Key for each new operation and reuse it only for a retry.
+         * @description Requires viewer or higher. Data is scoped to the current organization. Development examples are synthetic. Seed catalogs with npm run db:seed. Use a database session token from POST /api/v1/auth/login; copy resource IDs and versions from current list/detail responses. Send a fresh Idempotency-Key for each new operation and reuse it only for a retry.
          */
         patch: operations["RegistryController_read"];
         trace?: never;
@@ -531,7 +531,7 @@ export interface paths {
         put?: never;
         /**
          * Validate and stage CSV without creating robots
-         * @description Operator or administrator. UTF-8 headers: name,serial,modelId,ownerId,siteId,tags. Maximum 1000 rows / 2 MB. Pipe-separated tags. Preview expires in 24 hours. Development examples are synthetic. Seed catalogs with npm run db:seed. Use a Clerk session token from the same development instance; copy resource IDs and versions from current list/detail responses. Send a fresh Idempotency-Key for each new operation and reuse it only for a retry.
+         * @description Operator or administrator. UTF-8 headers: name,serial,modelId,ownerId,siteId,tags. Maximum 1000 rows / 2 MB. Pipe-separated tags. Preview expires in 24 hours. Development examples are synthetic. Seed catalogs with npm run db:seed. Use a database session token from POST /api/v1/auth/login; copy resource IDs and versions from current list/detail responses. Send a fresh Idempotency-Key for each new operation and reuse it only for a retry.
          */
         post: operations["RegistryController_preview"];
         delete?: never;
@@ -551,9 +551,60 @@ export interface paths {
         put?: never;
         /**
          * Commit CSV preview atomically
-         * @description Requires operator or higher. Data is scoped to the current organization. Development examples are synthetic. Seed catalogs with npm run db:seed. Use a Clerk session token from the same development instance; copy resource IDs and versions from current list/detail responses. Send a fresh Idempotency-Key for each new operation and reuse it only for a retry.
+         * @description Requires operator or higher. Data is scoped to the current organization. Development examples are synthetic. Seed catalogs with npm run db:seed. Use a database session token from POST /api/v1/auth/login; copy resource IDs and versions from current list/detail responses. Send a fresh Idempotency-Key for each new operation and reuse it only for a retry.
          */
         post: operations["RegistryController_commit"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/auth/login": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** @description Development examples are synthetic. Seed catalogs with npm run db:seed. Use a database session token from POST /api/v1/auth/login; copy resource IDs and versions from current list/detail responses. Send a fresh Idempotency-Key for each new operation and reuse it only for a retry. */
+        post: operations["LocalAuthController_login"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/auth/session": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description Development examples are synthetic. Seed catalogs with npm run db:seed. Use a database session token from POST /api/v1/auth/login; copy resource IDs and versions from current list/detail responses. Send a fresh Idempotency-Key for each new operation and reuse it only for a retry. */
+        get: operations["LocalAuthController_session"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/auth/logout": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** @description Development examples are synthetic. Seed catalogs with npm run db:seed. Use a database session token from POST /api/v1/auth/login; copy resource IDs and versions from current list/detail responses. Send a fresh Idempotency-Key for each new operation and reuse it only for a retry. */
+        post: operations["LocalAuthController_logout"];
         delete?: never;
         options?: never;
         head?: never;
@@ -895,6 +946,27 @@ export interface components {
             ids: string[];
             count: number;
         };
+        LoginDto: {
+            /** @example demo@exajun.local */
+            email: string;
+            /** @example <your-password> */
+            password: string;
+        };
+        SessionUserDto: {
+            id: string;
+            email: string;
+            name: string;
+        };
+        LoginResponseDto: {
+            /**
+             * @description Opaque bearer credential. Web server keeps it in an HttpOnly cookie.
+             * @example <session-token>
+             */
+            token: string;
+            /** Format: date-time */
+            expiresAt: string;
+            user: components["schemas"]["SessionUserDto"];
+        };
     };
     responses: never;
     parameters: never;
@@ -961,7 +1033,7 @@ export interface operations {
                     "application/json": components["schemas"]["ErrorDto"];
                 };
             };
-            /** @description Missing or expired Clerk session token. */
+            /** @description Missing or expired database session token. */
             401: {
                 headers: {
                     [name: string]: unknown;
@@ -971,7 +1043,7 @@ export interface operations {
                      * @example {
                      *       "statusCode": 401,
                      *       "code": "UNAUTHORIZED",
-                     *       "message": "A Clerk session token is required.",
+                     *       "message": "A database session token is required.",
                      *       "requestId": "dev-request-001"
                      *     }
                      */
@@ -1085,7 +1157,7 @@ export interface operations {
                     "application/json": components["schemas"]["ErrorDto"];
                 };
             };
-            /** @description Missing or expired Clerk session token. */
+            /** @description Missing or expired database session token. */
             401: {
                 headers: {
                     [name: string]: unknown;
@@ -1095,7 +1167,7 @@ export interface operations {
                      * @example {
                      *       "statusCode": 401,
                      *       "code": "UNAUTHORIZED",
-                     *       "message": "A Clerk session token is required.",
+                     *       "message": "A database session token is required.",
                      *       "requestId": "dev-request-001"
                      *     }
                      */
@@ -1212,7 +1284,7 @@ export interface operations {
                     "application/json": components["schemas"]["ErrorDto"];
                 };
             };
-            /** @description Missing or expired Clerk session token. */
+            /** @description Missing or expired database session token. */
             401: {
                 headers: {
                     [name: string]: unknown;
@@ -1222,7 +1294,7 @@ export interface operations {
                      * @example {
                      *       "statusCode": 401,
                      *       "code": "UNAUTHORIZED",
-                     *       "message": "A Clerk session token is required.",
+                     *       "message": "A database session token is required.",
                      *       "requestId": "dev-request-001"
                      *     }
                      */
@@ -1349,7 +1421,7 @@ export interface operations {
                     "application/json": components["schemas"]["ErrorDto"];
                 };
             };
-            /** @description Missing or expired Clerk session token. */
+            /** @description Missing or expired database session token. */
             401: {
                 headers: {
                     [name: string]: unknown;
@@ -1359,7 +1431,7 @@ export interface operations {
                      * @example {
                      *       "statusCode": 401,
                      *       "code": "UNAUTHORIZED",
-                     *       "message": "A Clerk session token is required.",
+                     *       "message": "A database session token is required.",
                      *       "requestId": "dev-request-001"
                      *     }
                      */
@@ -1489,7 +1561,7 @@ export interface operations {
                     "application/json": components["schemas"]["ErrorDto"];
                 };
             };
-            /** @description Missing or expired Clerk session token. */
+            /** @description Missing or expired database session token. */
             401: {
                 headers: {
                     [name: string]: unknown;
@@ -1499,7 +1571,7 @@ export interface operations {
                      * @example {
                      *       "statusCode": 401,
                      *       "code": "UNAUTHORIZED",
-                     *       "message": "A Clerk session token is required.",
+                     *       "message": "A database session token is required.",
                      *       "requestId": "dev-request-001"
                      *     }
                      */
@@ -1624,7 +1696,7 @@ export interface operations {
                     "application/json": components["schemas"]["ErrorDto"];
                 };
             };
-            /** @description Missing or expired Clerk session token. */
+            /** @description Missing or expired database session token. */
             401: {
                 headers: {
                     [name: string]: unknown;
@@ -1634,7 +1706,7 @@ export interface operations {
                      * @example {
                      *       "statusCode": 401,
                      *       "code": "UNAUTHORIZED",
-                     *       "message": "A Clerk session token is required.",
+                     *       "message": "A database session token is required.",
                      *       "requestId": "dev-request-001"
                      *     }
                      */
@@ -1767,7 +1839,7 @@ export interface operations {
                     "application/json": components["schemas"]["ErrorDto"];
                 };
             };
-            /** @description Missing or expired Clerk session token. */
+            /** @description Missing or expired database session token. */
             401: {
                 headers: {
                     [name: string]: unknown;
@@ -1777,7 +1849,7 @@ export interface operations {
                      * @example {
                      *       "statusCode": 401,
                      *       "code": "UNAUTHORIZED",
-                     *       "message": "A Clerk session token is required.",
+                     *       "message": "A database session token is required.",
                      *       "requestId": "dev-request-001"
                      *     }
                      */
@@ -1908,7 +1980,7 @@ export interface operations {
                     "application/json": components["schemas"]["ErrorDto"];
                 };
             };
-            /** @description Missing or expired Clerk session token. */
+            /** @description Missing or expired database session token. */
             401: {
                 headers: {
                     [name: string]: unknown;
@@ -1918,7 +1990,7 @@ export interface operations {
                      * @example {
                      *       "statusCode": 401,
                      *       "code": "UNAUTHORIZED",
-                     *       "message": "A Clerk session token is required.",
+                     *       "message": "A database session token is required.",
                      *       "requestId": "dev-request-001"
                      *     }
                      */
@@ -2046,7 +2118,7 @@ export interface operations {
                     "application/json": components["schemas"]["ErrorDto"];
                 };
             };
-            /** @description Missing or expired Clerk session token. */
+            /** @description Missing or expired database session token. */
             401: {
                 headers: {
                     [name: string]: unknown;
@@ -2056,7 +2128,7 @@ export interface operations {
                      * @example {
                      *       "statusCode": 401,
                      *       "code": "UNAUTHORIZED",
-                     *       "message": "A Clerk session token is required.",
+                     *       "message": "A database session token is required.",
                      *       "requestId": "dev-request-001"
                      *     }
                      */
@@ -2178,7 +2250,7 @@ export interface operations {
                     "application/json": components["schemas"]["ErrorDto"];
                 };
             };
-            /** @description Missing or expired Clerk session token. */
+            /** @description Missing or expired database session token. */
             401: {
                 headers: {
                     [name: string]: unknown;
@@ -2188,7 +2260,7 @@ export interface operations {
                      * @example {
                      *       "statusCode": 401,
                      *       "code": "UNAUTHORIZED",
-                     *       "message": "A Clerk session token is required.",
+                     *       "message": "A database session token is required.",
                      *       "requestId": "dev-request-001"
                      *     }
                      */
@@ -2310,7 +2382,7 @@ export interface operations {
                     "application/json": components["schemas"]["ErrorDto"];
                 };
             };
-            /** @description Missing or expired Clerk session token. */
+            /** @description Missing or expired database session token. */
             401: {
                 headers: {
                     [name: string]: unknown;
@@ -2320,7 +2392,7 @@ export interface operations {
                      * @example {
                      *       "statusCode": 401,
                      *       "code": "UNAUTHORIZED",
-                     *       "message": "A Clerk session token is required.",
+                     *       "message": "A database session token is required.",
                      *       "requestId": "dev-request-001"
                      *     }
                      */
@@ -2442,7 +2514,7 @@ export interface operations {
                     "application/json": components["schemas"]["ErrorDto"];
                 };
             };
-            /** @description Missing or expired Clerk session token. */
+            /** @description Missing or expired database session token. */
             401: {
                 headers: {
                     [name: string]: unknown;
@@ -2452,7 +2524,7 @@ export interface operations {
                      * @example {
                      *       "statusCode": 401,
                      *       "code": "UNAUTHORIZED",
-                     *       "message": "A Clerk session token is required.",
+                     *       "message": "A database session token is required.",
                      *       "requestId": "dev-request-001"
                      *     }
                      */
@@ -2574,7 +2646,7 @@ export interface operations {
                     "application/json": components["schemas"]["ErrorDto"];
                 };
             };
-            /** @description Missing or expired Clerk session token. */
+            /** @description Missing or expired database session token. */
             401: {
                 headers: {
                     [name: string]: unknown;
@@ -2584,7 +2656,7 @@ export interface operations {
                      * @example {
                      *       "statusCode": 401,
                      *       "code": "UNAUTHORIZED",
-                     *       "message": "A Clerk session token is required.",
+                     *       "message": "A database session token is required.",
                      *       "requestId": "dev-request-001"
                      *     }
                      */
@@ -2708,7 +2780,7 @@ export interface operations {
                     "application/json": components["schemas"]["ErrorDto"];
                 };
             };
-            /** @description Missing or expired Clerk session token. */
+            /** @description Missing or expired database session token. */
             401: {
                 headers: {
                     [name: string]: unknown;
@@ -2718,7 +2790,7 @@ export interface operations {
                      * @example {
                      *       "statusCode": 401,
                      *       "code": "UNAUTHORIZED",
-                     *       "message": "A Clerk session token is required.",
+                     *       "message": "A database session token is required.",
                      *       "requestId": "dev-request-001"
                      *     }
                      */
@@ -2842,7 +2914,7 @@ export interface operations {
                     "application/json": components["schemas"]["ErrorDto"];
                 };
             };
-            /** @description Missing or expired Clerk session token. */
+            /** @description Missing or expired database session token. */
             401: {
                 headers: {
                     [name: string]: unknown;
@@ -2852,7 +2924,7 @@ export interface operations {
                      * @example {
                      *       "statusCode": 401,
                      *       "code": "UNAUTHORIZED",
-                     *       "message": "A Clerk session token is required.",
+                     *       "message": "A database session token is required.",
                      *       "requestId": "dev-request-001"
                      *     }
                      */
@@ -2979,7 +3051,7 @@ export interface operations {
                     "application/json": components["schemas"]["ErrorDto"];
                 };
             };
-            /** @description Missing or expired Clerk session token. */
+            /** @description Missing or expired database session token. */
             401: {
                 headers: {
                     [name: string]: unknown;
@@ -2989,7 +3061,7 @@ export interface operations {
                      * @example {
                      *       "statusCode": 401,
                      *       "code": "UNAUTHORIZED",
-                     *       "message": "A Clerk session token is required.",
+                     *       "message": "A database session token is required.",
                      *       "requestId": "dev-request-001"
                      *     }
                      */
@@ -3117,7 +3189,7 @@ export interface operations {
                     "application/json": components["schemas"]["ErrorDto"];
                 };
             };
-            /** @description Missing or expired Clerk session token. */
+            /** @description Missing or expired database session token. */
             401: {
                 headers: {
                     [name: string]: unknown;
@@ -3127,7 +3199,7 @@ export interface operations {
                      * @example {
                      *       "statusCode": 401,
                      *       "code": "UNAUTHORIZED",
-                     *       "message": "A Clerk session token is required.",
+                     *       "message": "A database session token is required.",
                      *       "requestId": "dev-request-001"
                      *     }
                      */
@@ -3250,7 +3322,7 @@ export interface operations {
                     "application/json": components["schemas"]["ErrorDto"];
                 };
             };
-            /** @description Missing or expired Clerk session token. */
+            /** @description Missing or expired database session token. */
             401: {
                 headers: {
                     [name: string]: unknown;
@@ -3260,7 +3332,7 @@ export interface operations {
                      * @example {
                      *       "statusCode": 401,
                      *       "code": "UNAUTHORIZED",
-                     *       "message": "A Clerk session token is required.",
+                     *       "message": "A database session token is required.",
                      *       "requestId": "dev-request-001"
                      *     }
                      */
@@ -3387,7 +3459,7 @@ export interface operations {
                     "application/json": components["schemas"]["ErrorDto"];
                 };
             };
-            /** @description Missing or expired Clerk session token. */
+            /** @description Missing or expired database session token. */
             401: {
                 headers: {
                     [name: string]: unknown;
@@ -3397,7 +3469,7 @@ export interface operations {
                      * @example {
                      *       "statusCode": 401,
                      *       "code": "UNAUTHORIZED",
-                     *       "message": "A Clerk session token is required.",
+                     *       "message": "A database session token is required.",
                      *       "requestId": "dev-request-001"
                      *     }
                      */
@@ -3524,7 +3596,7 @@ export interface operations {
                     "application/json": components["schemas"]["ErrorDto"];
                 };
             };
-            /** @description Missing or expired Clerk session token. */
+            /** @description Missing or expired database session token. */
             401: {
                 headers: {
                     [name: string]: unknown;
@@ -3534,7 +3606,7 @@ export interface operations {
                      * @example {
                      *       "statusCode": 401,
                      *       "code": "UNAUTHORIZED",
-                     *       "message": "A Clerk session token is required.",
+                     *       "message": "A database session token is required.",
                      *       "requestId": "dev-request-001"
                      *     }
                      */
@@ -3662,7 +3734,7 @@ export interface operations {
                     "application/json": components["schemas"]["ErrorDto"];
                 };
             };
-            /** @description Missing or expired Clerk session token. */
+            /** @description Missing or expired database session token. */
             401: {
                 headers: {
                     [name: string]: unknown;
@@ -3672,7 +3744,7 @@ export interface operations {
                      * @example {
                      *       "statusCode": 401,
                      *       "code": "UNAUTHORIZED",
-                     *       "message": "A Clerk session token is required.",
+                     *       "message": "A database session token is required.",
                      *       "requestId": "dev-request-001"
                      *     }
                      */
@@ -3798,7 +3870,7 @@ export interface operations {
                     "application/json": components["schemas"]["ErrorDto"];
                 };
             };
-            /** @description Missing or expired Clerk session token. */
+            /** @description Missing or expired database session token. */
             401: {
                 headers: {
                     [name: string]: unknown;
@@ -3808,7 +3880,7 @@ export interface operations {
                      * @example {
                      *       "statusCode": 401,
                      *       "code": "UNAUTHORIZED",
-                     *       "message": "A Clerk session token is required.",
+                     *       "message": "A database session token is required.",
                      *       "requestId": "dev-request-001"
                      *     }
                      */
@@ -3927,7 +3999,7 @@ export interface operations {
                     "application/json": components["schemas"]["ErrorDto"];
                 };
             };
-            /** @description Missing or expired Clerk session token. */
+            /** @description Missing or expired database session token. */
             401: {
                 headers: {
                     [name: string]: unknown;
@@ -3937,7 +4009,7 @@ export interface operations {
                      * @example {
                      *       "statusCode": 401,
                      *       "code": "UNAUTHORIZED",
-                     *       "message": "A Clerk session token is required.",
+                     *       "message": "A database session token is required.",
                      *       "requestId": "dev-request-001"
                      *     }
                      */
@@ -4065,7 +4137,7 @@ export interface operations {
                     "application/json": components["schemas"]["ErrorDto"];
                 };
             };
-            /** @description Missing or expired Clerk session token. */
+            /** @description Missing or expired database session token. */
             401: {
                 headers: {
                     [name: string]: unknown;
@@ -4075,7 +4147,7 @@ export interface operations {
                      * @example {
                      *       "statusCode": 401,
                      *       "code": "UNAUTHORIZED",
-                     *       "message": "A Clerk session token is required.",
+                     *       "message": "A database session token is required.",
                      *       "requestId": "dev-request-001"
                      *     }
                      */
@@ -4191,7 +4263,7 @@ export interface operations {
                     "application/json": components["schemas"]["ErrorDto"];
                 };
             };
-            /** @description Missing or expired Clerk session token. */
+            /** @description Missing or expired database session token. */
             401: {
                 headers: {
                     [name: string]: unknown;
@@ -4201,7 +4273,7 @@ export interface operations {
                      * @example {
                      *       "statusCode": 401,
                      *       "code": "UNAUTHORIZED",
-                     *       "message": "A Clerk session token is required.",
+                     *       "message": "A database session token is required.",
                      *       "requestId": "dev-request-001"
                      *     }
                      */
@@ -4330,7 +4402,7 @@ export interface operations {
                     "application/json": components["schemas"]["ErrorDto"];
                 };
             };
-            /** @description Missing or expired Clerk session token. */
+            /** @description Missing or expired database session token. */
             401: {
                 headers: {
                     [name: string]: unknown;
@@ -4340,7 +4412,7 @@ export interface operations {
                      * @example {
                      *       "statusCode": 401,
                      *       "code": "UNAUTHORIZED",
-                     *       "message": "A Clerk session token is required.",
+                     *       "message": "A database session token is required.",
                      *       "requestId": "dev-request-001"
                      *     }
                      */
@@ -4463,7 +4535,7 @@ export interface operations {
                     "application/json": components["schemas"]["ErrorDto"];
                 };
             };
-            /** @description Missing or expired Clerk session token. */
+            /** @description Missing or expired database session token. */
             401: {
                 headers: {
                     [name: string]: unknown;
@@ -4473,7 +4545,7 @@ export interface operations {
                      * @example {
                      *       "statusCode": 401,
                      *       "code": "UNAUTHORIZED",
-                     *       "message": "A Clerk session token is required.",
+                     *       "message": "A database session token is required.",
                      *       "requestId": "dev-request-001"
                      *     }
                      */
@@ -4598,7 +4670,7 @@ export interface operations {
                     "application/json": components["schemas"]["ErrorDto"];
                 };
             };
-            /** @description Missing or expired Clerk session token. */
+            /** @description Missing or expired database session token. */
             401: {
                 headers: {
                     [name: string]: unknown;
@@ -4608,7 +4680,7 @@ export interface operations {
                      * @example {
                      *       "statusCode": 401,
                      *       "code": "UNAUTHORIZED",
-                     *       "message": "A Clerk session token is required.",
+                     *       "message": "A database session token is required.",
                      *       "requestId": "dev-request-001"
                      *     }
                      */
@@ -4729,7 +4801,7 @@ export interface operations {
                     "application/json": components["schemas"]["ErrorDto"];
                 };
             };
-            /** @description Missing or expired Clerk session token. */
+            /** @description Missing or expired database session token. */
             401: {
                 headers: {
                     [name: string]: unknown;
@@ -4739,7 +4811,7 @@ export interface operations {
                      * @example {
                      *       "statusCode": 401,
                      *       "code": "UNAUTHORIZED",
-                     *       "message": "A Clerk session token is required.",
+                     *       "message": "A database session token is required.",
                      *       "requestId": "dev-request-001"
                      *     }
                      */
@@ -4896,7 +4968,7 @@ export interface operations {
                     "application/json": components["schemas"]["ErrorDto"];
                 };
             };
-            /** @description Missing or expired Clerk session token. */
+            /** @description Missing or expired database session token. */
             401: {
                 headers: {
                     [name: string]: unknown;
@@ -4906,7 +4978,7 @@ export interface operations {
                      * @example {
                      *       "statusCode": 401,
                      *       "code": "UNAUTHORIZED",
-                     *       "message": "A Clerk session token is required.",
+                     *       "message": "A database session token is required.",
                      *       "requestId": "dev-request-001"
                      *     }
                      */
@@ -4965,6 +5037,236 @@ export interface operations {
                 };
             };
             /** @description Database, auth, or device provider unavailable. */
+            503: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "statusCode": 503,
+                     *       "code": "UNAVAILABLE",
+                     *       "message": "Database unavailable. Check configuration and retry.",
+                     *       "requestId": "dev-request-001"
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorDto"];
+                };
+            };
+        };
+    };
+    LocalAuthController_login: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                /**
+                 * @example {
+                 *       "email": "demo@exajun.local",
+                 *       "password": "<your-password>"
+                 *     }
+                 */
+                "application/json": components["schemas"]["LoginDto"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["LoginResponseDto"];
+                };
+            };
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "statusCode": 400,
+                     *       "code": "VALIDATION_ERROR",
+                     *       "message": "Check required fields and values.",
+                     *       "requestId": "dev-request-001"
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorDto"];
+                };
+            };
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "statusCode": 401,
+                     *       "code": "UNAUTHORIZED",
+                     *       "message": "A database session token is required.",
+                     *       "requestId": "dev-request-001"
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorDto"];
+                };
+            };
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "statusCode": 429,
+                     *       "code": "HTTP_ERROR",
+                     *       "message": "Request failed.",
+                     *       "requestId": "dev-request-001"
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorDto"];
+                };
+            };
+            503: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "statusCode": 503,
+                     *       "code": "UNAVAILABLE",
+                     *       "message": "Database unavailable. Check configuration and retry.",
+                     *       "requestId": "dev-request-001"
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorDto"];
+                };
+            };
+        };
+    };
+    LocalAuthController_session: {
+        parameters: {
+            query?: never;
+            header: {
+                authorization: string;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SessionUserDto"];
+                };
+            };
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "statusCode": 400,
+                     *       "code": "VALIDATION_ERROR",
+                     *       "message": "Check required fields and values.",
+                     *       "requestId": "dev-request-001"
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorDto"];
+                };
+            };
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "statusCode": 401,
+                     *       "code": "UNAUTHORIZED",
+                     *       "message": "A database session token is required.",
+                     *       "requestId": "dev-request-001"
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorDto"];
+                };
+            };
+            503: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "statusCode": 503,
+                     *       "code": "UNAVAILABLE",
+                     *       "message": "Database unavailable. Check configuration and retry.",
+                     *       "requestId": "dev-request-001"
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorDto"];
+                };
+            };
+        };
+    };
+    LocalAuthController_logout: {
+        parameters: {
+            query?: never;
+            header: {
+                authorization: string;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Session revoked. */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "statusCode": 400,
+                     *       "code": "VALIDATION_ERROR",
+                     *       "message": "Check required fields and values.",
+                     *       "requestId": "dev-request-001"
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorDto"];
+                };
+            };
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "statusCode": 401,
+                     *       "code": "UNAUTHORIZED",
+                     *       "message": "A database session token is required.",
+                     *       "requestId": "dev-request-001"
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorDto"];
+                };
+            };
             503: {
                 headers: {
                     [name: string]: unknown;

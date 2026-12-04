@@ -1,5 +1,5 @@
 "use client";
-import { useAuth } from "@clerk/nextjs";
+import { useSession } from "@/src/lib/auth/session";
 import { useCallback, useEffect, useMemo, useState } from "react";
 import type { components } from "./schema";
 export type Model = components["schemas"]["ModelDto"];
@@ -44,18 +44,13 @@ export type ApiClient = {
   ) => Promise<T>;
 };
 export function useRegistryApi(orgId: string): ApiClient {
-  const { getToken, userId } = useAuth();
+  const { id: userId } = useSession();
   const request = useCallback(
     async <T>(
       path: string,
       options: Parameters<ApiClient["request"]>[1] = {},
     ): Promise<T> => {
-      const token = await getToken();
-      if (!token)
-        throw new ApiError(401, "Your session has expired. Sign in again.");
-      const headers: Record<string, string> = {
-        Authorization: `Bearer ${token}`,
-      };
+      const headers: Record<string, string> = {};
       if (orgId) headers["X-Organization-Id"] = orgId;
       if (options.key) headers["Idempotency-Key"] = options.key;
       const multipart = options.body instanceof FormData;
@@ -63,23 +58,20 @@ export function useRegistryApi(orgId: string): ApiClient {
         headers["Content-Type"] = "application/json";
       let response: Response;
       try {
-        response = await fetch(
-          `${process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:3001"}/api/v1${path}`,
-          {
-            method: options.method ?? "GET",
-            headers,
-            body:
-              options.body === undefined
-                ? undefined
-                : multipart
-                  ? (options.body as FormData)
-                  : JSON.stringify(options.body),
-            cache: "no-store",
-            signal: options.signal
-              ? AbortSignal.any([options.signal, AbortSignal.timeout(15000)])
-              : AbortSignal.timeout(15000),
-          },
-        );
+        response = await fetch(`/api/registry${path}`, {
+          method: options.method ?? "GET",
+          headers,
+          body:
+            options.body === undefined
+              ? undefined
+              : multipart
+                ? (options.body as FormData)
+                : JSON.stringify(options.body),
+          cache: "no-store",
+          signal: options.signal
+            ? AbortSignal.any([options.signal, AbortSignal.timeout(15000)])
+            : AbortSignal.timeout(15000),
+        });
       } catch (error) {
         if (options.signal?.aborted) throw error;
         throw new ApiError(
@@ -107,7 +99,7 @@ export function useRegistryApi(orgId: string): ApiClient {
         options.download ? await response.blob() : await response.json()
       ) as T;
     },
-    [getToken, orgId],
+    [orgId],
   );
   return useMemo(
     () => ({ scope: `${userId ?? ""}:${orgId}`, request }),

@@ -1,9 +1,14 @@
 import { Suspense } from "react";
-import { auth } from "@clerk/nextjs/server";
+import { requireUser } from "@/src/lib/auth/server";
+import { SessionProvider } from "@/src/lib/auth/session";
 import { Registry } from "@/src/features/robot-registry/Registry";
 async function ProtectedRegistry() {
-  await auth.protect();
-  return <Registry />;
+  const user = await requireUser();
+  return (
+    <SessionProvider user={user}>
+      <Registry />
+    </SessionProvider>
+  );
 }
 export default function RobotsPage() {
   return (

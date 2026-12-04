@@ -1,4 +1,3 @@
-import { ClerkProvider } from "@clerk/nextjs";
 import type { Metadata } from "next";
 import { Rajdhani, Plus_Jakarta_Sans, Exo_2 } from "next/font/google";
 import "./globals.css";
@@ -27,11 +26,7 @@ export default function RootLayout({
       lang="en"
       className={`${rajdhani.variable} ${jakarta.variable} ${exo.variable}`}
     >
-      <body>
-        <ClerkProvider>
-          {children}
-        </ClerkProvider>
-      </body>
+      <body>{children}</body>
     </html>
   );
 }

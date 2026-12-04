@@ -10,7 +10,6 @@
     "check": "eslint . && tsc --noEmit"
   },
   "dependencies": {
-    "@clerk/nextjs": "^7.10.13",
     "lucide-react": "^1.87.0",
     "next": "16.5.0",
     "react": "19.3.1",
