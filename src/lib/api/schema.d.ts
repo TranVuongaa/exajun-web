@@ -638,7 +638,7 @@ export interface components {
             /** @description Allowed actions: read, export, register, edit, import, manageGroups, reviewRequests, verifyIdentity, manageCertificates, archive. */
             permissions: string[];
             /**
-             * @description Clerk user ID.
+             * @description Database user ID; legacy string IDs are preserved.
              * @example user_demo
              */
             userId: string;

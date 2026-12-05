@@ -42,3 +42,6 @@ next-env.d.ts
 
 # Local verification artifacts
 /.tmp/
+
+# Safe configuration template
+!.env.example

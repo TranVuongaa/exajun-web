@@ -28,18 +28,42 @@ fs.mkdirSync(output, { recursive: true });
   page.on("pageerror", (error) => errors.push(error.message));
   try {
     await page.goto(base + "/robots");
-    await page.getByLabel('Email address',{exact:true}).fill(account.email);
-    await page.getByLabel('Password',{exact:true}).fill('wrong-password');
-    await page.getByRole('button',{name:'Sign in',exact:true}).click();
-    await page.getByRole('alert').waitFor();
-    await page.getByLabel('Password',{exact:true}).fill(account.password);
-    await page.getByRole('button',{name:'Sign in',exact:true}).click();
-    await page.waitForURL(url=>url.pathname==='/robots');
-    const sessionCookie=(await context.cookies()).find(cookie=>cookie.name==='exajun_session');
-    assert(sessionCookie?.httpOnly);assert.equal(sessionCookie.sameSite,'Lax');
-    assert(!(await page.evaluate(()=>document.cookie)).includes('exajun_session'));
-    const csrf=await context.request.post(base+'/api/auth/logout',{headers:{Origin:'https://untrusted.example'}});
-    assert.equal(csrf.status(),403);
+    await page.getByLabel("Email address", { exact: true }).waitFor();
+    await page.screenshot({
+      path: path.join(output, "login-desktop.png"),
+      fullPage: true,
+    });
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.screenshot({
+      path: path.join(output, "login-mobile.png"),
+      fullPage: true,
+    });
+    assert(
+      await page.evaluate(
+        () => document.documentElement.scrollWidth <= innerWidth,
+      ),
+      "Login fits mobile width",
+    );
+    await page.setViewportSize({ width: 1440, height: 1024 });
+    await page.getByLabel("Email address", { exact: true }).fill(account.email);
+    await page.getByLabel("Password", { exact: true }).fill("wrong-password");
+    await page.getByRole("button", { name: "Sign in", exact: true }).click();
+    await page.getByRole("alert").waitFor();
+    await page.getByLabel("Password", { exact: true }).fill(account.password);
+    await page.getByRole("button", { name: "Sign in", exact: true }).click();
+    await page.waitForURL((url) => url.pathname === "/robots");
+    const sessionCookie = (await context.cookies()).find(
+      (cookie) => cookie.name === "exajun_session",
+    );
+    assert(sessionCookie?.httpOnly);
+    assert.equal(sessionCookie.sameSite, "Lax");
+    assert(
+      !(await page.evaluate(() => document.cookie)).includes("exajun_session"),
+    );
+    const csrf = await context.request.post(base + "/api/auth/logout", {
+      headers: { Origin: "https://untrusted.example" },
+    });
+    assert.equal(csrf.status(), 403);
     await page.goto(base + "/robots");
     await page.getByRole("heading", { name: /Robot Inventory/ }).waitFor();
     await page.getByRole("heading", { name: /Robot Identity/ }).waitFor();
@@ -51,7 +75,9 @@ fs.mkdirSync(output, { recursive: true });
       path: path.join(output, "desktop.png"),
       fullPage: true,
     });
-    console.log("PASS database password login, HttpOnly cookie, CSRF protection and Registry loaded");
+    console.log(
+      "PASS database password login, HttpOnly cookie, CSRF protection and Registry loaded",
+    );
     if (process.env.REGISTRY_STATES_ONLY === "true") {
       await verifyStates(page);
       assert.deepEqual(errors, []);
@@ -318,8 +344,13 @@ fs.mkdirSync(output, { recursive: true });
       .click();
     await page.getByRole("button", { name: "Sign out", exact: true }).click();
     await page.waitForURL((url) => url.pathname.startsWith("/sign-in"));
-    assert.equal((await context.request.get(base+"/api/registry/me")).status(),401);
-    console.log("PASS notifications, sign out and protected access after logout");
+    assert.equal(
+      (await context.request.get(base + "/api/registry/me")).status(),
+      401,
+    );
+    console.log(
+      "PASS notifications, sign out and protected access after logout",
+    );
     assert.deepEqual(errors, [], "No browser errors");
   } catch (error) {
     await page.screenshot({
