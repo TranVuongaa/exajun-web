@@ -1,0 +1,18 @@
+{
+  "passed": [
+    "Unauthenticated /robots redirects to sign-in",
+    "Direct Registry tab URL and refresh",
+    "Back/Forward restore section and Registry tab",
+    "Account popover remains open across navigation",
+    "Organization preserved across Dashboard and Robots",
+    "Organization scope change dismisses old dialog",
+    "Global search opens Registry detail",
+    "Organization change clears robot ID and old filters",
+    "Notification action opens robot after backend confirmation",
+    "Empty inventory state",
+    "Disconnected robot indicator",
+    "API failure keeps existing inventory and displays stale warning",
+    "Sign-out returns to login"
+  ],
+  "errors": []
+}

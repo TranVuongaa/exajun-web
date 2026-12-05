@@ -1,0 +1,25 @@
+.frame {
+  min-height: 100vh;
+}
+.sidebar {
+  align-self: start;
+  position: sticky;
+  top: var(--space-3);
+}
+.header {
+  padding-inline: 0;
+  gap: var(--space-4);
+  margin-bottom: var(--space-4);
+  font-size: var(--text-sm);
+}
+@media (max-width: 760px) {
+  .sidebar {
+    position: relative;
+    top: auto;
+    margin-bottom: var(--space-3);
+  }
+  .header {
+    padding-inline: 0;
+    gap: var(--space-3);
+  }
+}

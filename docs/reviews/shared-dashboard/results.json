@@ -1,0 +1,93 @@
+{
+  "results": [
+    {
+      "menu": "Dashboard",
+      "url": "http://localhost:3100/?org=org-a",
+      "headings": [
+        "ROBOTMANAGEMENT SYSTEM",
+        "FLEET OVERVIEW",
+        "SYSTEM HEALTH",
+        "Robot Fleet",
+        "Performance Trend",
+        "Alerts",
+        "Typography",
+        "Color Palette",
+        "Buttons",
+        "Status & Tags",
+        "Inputs",
+        "Cards",
+        "R-001Humanoid Robot",
+        "Table",
+        "Dialog",
+        "Confirm Action",
+        "Dropdown & Menu",
+        "Navigation Chip",
+        "Switch"
+      ]
+    },
+    {
+      "menu": "Fleet",
+      "url": "http://localhost:3100/?org=org-a&section=fleet",
+      "headings": [
+        "Fleet",
+        "Robot Fleet",
+        "Table"
+      ]
+    },
+    {
+      "menu": "Factory",
+      "url": "http://localhost:3100/?org=org-a&section=factory",
+      "headings": [
+        "Factory",
+        "Cards",
+        "R-001Humanoid Robot"
+      ]
+    },
+    {
+      "menu": "Analytics",
+      "url": "http://localhost:3100/?org=org-a&section=analytics",
+      "headings": [
+        "Analytics",
+        "Performance Trend"
+      ]
+    },
+    {
+      "menu": "Alerts",
+      "url": "http://localhost:3100/?org=org-a&section=alerts",
+      "headings": [
+        "Alerts",
+        "Alerts"
+      ]
+    },
+    {
+      "menu": "Settings",
+      "url": "http://localhost:3100/?org=org-a&section=settings",
+      "headings": [
+        "Settings",
+        "Inputs"
+      ]
+    },
+    {
+      "menu": "System",
+      "url": "http://localhost:3100/?org=org-a&section=system",
+      "headings": [
+        "System",
+        "SYSTEM HEALTH"
+      ]
+    },
+    {
+      "menu": "Robots",
+      "url": "http://localhost:3100/robots?org=org-a",
+      "headings": [
+        "Robot Registry",
+        "Robot Inventory (1 of 1)",
+        "TEST-001 — Robot Identity",
+        " Certificate Status",
+        "Recent Audit Events",
+        "Onboarding Steps"
+      ]
+    }
+  ],
+  "documents": 0,
+  "errors": []
+}

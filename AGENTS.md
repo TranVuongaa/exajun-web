@@ -42,7 +42,7 @@ Every tool and framework changes fast. Never assume a version. Read declared ran
 
 Each tool has one job. Ask before moving a responsibility to a different tool. Close-outs fill in details here.
 
-- **Frontend application:** Next.js App Router, React and TypeScript. Next.js owns the application structure, routing, rendering and frontend server capabilities; React components implement the interface and interactions. The frontend owns pages, navigation, reusable UI and presentation of backend data.
+- **Frontend application:** Next.js App Router, React and TypeScript. Next.js owns the application structure, routing, rendering and frontend server capabilities; React components implement the interface and interactions. Authenticated routes live under `app/(dashboard)` and share one persistent dashboard shell; menu navigation changes only the content outlet through Next.js links, keeping the sidebar and header mounted. `/` and `/robots` keep their public URLs; sign-in/sign-up stay outside this shell. The frontend owns pages, navigation, reusable UI and presentation of backend data.
 - **UI:** shared primitives and components live in the project's UI component directory. Pages compose them; they should not redefine the same button, input, card, table or status indicator independently.
 - **Design system:** colors, typography, spacing, radii, shadows, borders and interaction states are defined centrally as design tokens. Components consume tokens rather than introducing arbitrary values.
 - **Robot data:** robot records, connectivity, telemetry, alarms, maintenance history, firmware versions and operation results come from backend APIs. Mock data is for development only and must be clearly separated from live data.

@@ -1,0 +1,71 @@
+{
+  "passed": [
+    "Profile loading leaves shell visible",
+    "Profile error leaves shell usable",
+    "All sections fit 1440px and 390px",
+    "Mobile account popover fits viewport",
+    "Ctrl+K focuses shared search"
+  ],
+  "sizes": [
+    {
+      "label": "Fleet",
+      "viewport": 1440,
+      "content": 1440
+    },
+    {
+      "label": "Factory",
+      "viewport": 1440,
+      "content": 1440
+    },
+    {
+      "label": "Analytics",
+      "viewport": 1440,
+      "content": 1440
+    },
+    {
+      "label": "Alerts",
+      "viewport": 1440,
+      "content": 1440
+    },
+    {
+      "label": "Settings",
+      "viewport": 1440,
+      "content": 1440
+    },
+    {
+      "label": "System",
+      "viewport": 1440,
+      "content": 1440
+    },
+    {
+      "label": "Fleet",
+      "viewport": 390,
+      "content": 390
+    },
+    {
+      "label": "Factory",
+      "viewport": 390,
+      "content": 390
+    },
+    {
+      "label": "Analytics",
+      "viewport": 390,
+      "content": 390
+    },
+    {
+      "label": "Alerts",
+      "viewport": 390,
+      "content": 390
+    },
+    {
+      "label": "Settings",
+      "viewport": 390,
+      "content": 390
+    },
+    {
+      "label": "System",
+      "viewport": 390,
+      "content": 390
+    }
+  ]
+}
